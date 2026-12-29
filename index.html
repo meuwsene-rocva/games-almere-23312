@@ -834,37 +834,103 @@ body.is-embed .college-logo { height: 36px; }
 
 .g2-board-wrap {
   background: linear-gradient(180deg, #F6F8FB 0%, #EDF2F7 100%);
-  border: 2px solid #BAC7D6; border-radius: 12px; padding: 12px;
+  border: 1.5px solid #BAC7D6; border-radius: 12px; padding: 11px 12px;
 }
-.g2-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 10px; }
-@media (max-width: 580px) { .g2-slots { grid-template-columns: 1fr; } }
+.g2-meters-strip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+}
+@media (max-width: 620px) { .g2-meters-strip { grid-template-columns: 1fr; } }
+.g2-meter-card {
+  background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 9px; padding: 8px 10px;
+}
+.g2-meter-card.is-err { border-color: var(--err-border); background: #FEF6F6; }
+.g2-meter-card.is-warn { border-color: var(--warn-border); background: #FFFDF5; }
+.g2-meter-card.is-ok { border-color: var(--ok-border); background: #F5FCF8; }
+.g2-meter-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 5px;
+}
+.g2-meter-bar {
+  height: 9px; background: #E6ECF2; border-radius: 999px; overflow: hidden;
+}
+.g2-meter-fill {
+  height: 100%; border-radius: 999px; transition: width 0.2s ease, background-color 0.2s ease;
+}
+.g2-meter-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+
+.g2-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 9px; }
+@media (max-width: 620px) { .g2-slots { grid-template-columns: 1fr; } }
 .g2-slot-box {
   background: #FFFFFF; border: 2px dashed var(--border-strong); border-radius: 9px;
-  padding: 9px 10px; min-height: 108px; display: flex; flex-direction: column;
-  justify-content: space-between; gap: 6px; transition: border-color 0.15s ease, background-color 0.15s ease;
+  padding: 8px 9px; min-height: 102px; display: flex; flex-direction: column;
+  justify-content: flex-start; gap: 6px; transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.g2-slot-box.can-place, .g2-slot-box.drag-over { border-color: var(--primary); background: #FFF7F2; }
-.g2-slot-box.has-item { border-style: solid; border-color: #9CB4CC; box-shadow: 0 2px 6px rgba(22, 42, 62, 0.06); }
-.g2-slot-box.is-fixed { background: #EDF3FA; border-style: solid; border-color: #8CA9C9; }
+.g2-slot-box.can-place, .g2-slot-box.drag-over { border-color: var(--primary); background: #FFF7F2; cursor: pointer; }
+.g2-slot-box.has-item { border-style: solid; border-color: #9CB4CC; box-shadow: 0 2px 5px rgba(22, 42, 62, 0.05); }
+.g2-slot-box.is-overcrowded {
+  border-style: solid; border-color: var(--err-text); background: #FFF4F4;
+  box-shadow: 0 0 0 2px rgba(168, 32, 26, 0.14);
+}
+.g2-slot-box.is-recovered {
+  border-style: solid; border-color: var(--ok-text); background: #F4FBF7;
+}
+.g2-slot-item {
+  background: #F8FAFC; border: 1px solid #D4DEE9; border-radius: 7px; padding: 6px 8px;
+}
+.g2-slot-item.is-fixed { background: #EDF3FA; border-color: #8CA9C9; }
+.g2-slot-item.is-rest { background: #EBF8F1; border-color: #86D1AA; }
+.g2-slot-item.is-overitem { background: #FFFFFF; border-color: #E7A7A3; }
+.g2-slot-item.is-picked { border-color: var(--primary); background: #FFF5F0; box-shadow: 0 0 0 2px rgba(216, 64, 0, 0.16); }
+
+.g2-item-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.g2-item-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.g2-picto {
+  width: 24px; height: 24px; border-radius: 6px; display: inline-flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  background: #EDF3F8; border: 1px solid #CBD7E3;
+}
+.g2-picto svg { width: 17px; height: 17px; display: block; }
+.g2-picto.is-rest { background: #DFF5E9; border-color: #86D1AA; }
+.g2-picto.is-fixed { background: #DDE7F5; border-color: #93AED1; }
+
 .g2-act-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.8rem; color: var(--text-muted); }
 .g2-energy-tag {
   font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #EEF2F7;
-  color: var(--text); white-space: nowrap; flex-shrink: 0; font-size: 0.78rem;
+  color: var(--text); white-space: nowrap; flex-shrink: 0; font-size: 0.75rem;
 }
 .g2-energy-tag.is-rest { background: var(--ok-bg); color: var(--ok-text); }
-.g2-pool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 7px; margin-top: 8px; }
-.g2-token-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.g2-slot-badge {
+  font-size: 0.71rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.g2-slot-badge.is-over { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+.g2-slot-badge.is-rec { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+
+.g2-pool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(188px, 1fr)); gap: 7px; margin-top: 7px; }
+.g2-mini-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.g2-mini-btn {
+  min-height: 26px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: #FFFFFF; font-size: 0.72rem; font-weight: 700; color: var(--text); cursor: pointer;
+}
+.g2-mini-btn:hover { background: var(--surface-alt); }
+.g2-mini-btn.is-active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+.g2-mini-btn.is-del { color: var(--err-text); border-color: var(--err-border); }
+.g2-mini-btn.is-del:hover { background: var(--err-bg); }
+
+.g2-token-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
 .g2-token-btn {
-  flex: 1 1 auto; min-height: 32px; padding: 4px 7px; border-radius: 6px;
-  border: 1.4px solid var(--border-strong); background: var(--surface-alt);
-  font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  flex: 1 1 auto; min-height: 28px; padding: 3px 6px; border-radius: 6px;
+  border: 1.3px solid var(--border-strong); background: #FFFFFF;
+  font-size: 0.74rem; font-weight: 600; cursor: pointer;
 }
 .g2-token-btn:hover { background: #E9EEF4; }
 .g2-token-btn.is-active { background: #1E4E68; border-color: #1E4E68; color: #FFFFFF; }
-.g2-tool-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+.g2-tool-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
 .g2-tool-btn {
-  min-height: 40px; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--border-strong);
-  background: var(--surface); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+  min-height: 36px; padding: 5px 11px; border-radius: 8px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); font-size: 0.81rem; font-weight: 600; cursor: pointer;
 }
 .g2-tool-btn.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 .g2-role-card {
@@ -900,51 +966,95 @@ body.is-embed .college-logo { height: 36px; }
 .g3-note-opt.is-selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
 
 
+.g4-meta-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 9px;
+}
+@media (max-width: 640px) { .g4-meta-strip { grid-template-columns: 1fr; } }
+.g4-meta-box {
+  background: #F4F7FA; border: 1px solid #CFD9E5; border-radius: 8px; padding: 7px 9px; font-size: 0.78rem;
+}
+.g4-meta-k { font-size: 0.69rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+.g4-meta-v { font-weight: 700; color: var(--text); line-height: 1.3; }
+
 .g4-ecd-sheet {
   background: #FFFFFF; border: 1.5px solid #B8C6D6; border-radius: 10px;
   overflow: hidden; box-shadow: 0 2px 8px rgba(22, 42, 62, 0.06);
 }
 .g4-ecd-head {
-  background: #23384D; color: #FFFFFF; padding: 9px 13px; font-size: 0.82rem; font-weight: 700;
+  background: #23384D; color: #FFFFFF; padding: 8px 12px; font-size: 0.81rem; font-weight: 700;
   display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .g4-stamp-bar {
-  background: #F4F7FA; border-bottom: 1px solid var(--border); padding: 8px 12px;
-  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 0.82rem;
+  background: #F4F7FA; border-bottom: 1px solid var(--border); padding: 7px 12px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.8rem;
 }
 .g4-stamp-btn {
-  min-height: 34px; padding: 4px 10px; border-radius: 7px; border: 1.5px solid var(--border-strong);
-  background: #FFFFFF; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  min-height: 32px; padding: 3px 9px; border-radius: 7px; border: 1.5px solid var(--border-strong);
+  background: #FFFFFF; font-size: 0.78rem; font-weight: 700; cursor: pointer;
 }
 .g4-stamp-btn.is-active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-.g4-line-row { padding: 10px 13px; border-bottom: 1px solid #E5EAF0; transition: background-color 0.15s ease; }
+.g4-line-row { padding: 9px 12px; border-bottom: 1px solid #E5EAF0; transition: background-color 0.15s ease; }
 .g4-line-row:last-child { border-bottom: none; }
 .g4-line-row.st-keep { background: #F5FCF8; }
 .g4-line-row.st-rewrite { background: #FFFCF3; }
 .g4-line-row.st-remove { background: #FEF6F6; }
 .g4-line-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-.g4-line-quote { font-size: 0.89rem; margin: 0; flex: 1 1 280px; color: var(--text); }
+.g4-line-quote { font-size: 0.87rem; margin: 0; flex: 1 1 280px; color: var(--text); }
 .g4-line-row.st-remove .g4-line-quote { text-decoration: line-through; color: #8F423E; }
-.g4-action-pills { display: flex; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
+.g4-line-source {
+  display: inline-block; font-size: 0.71rem; font-weight: 700; color: var(--text-muted);
+  background: #EEF2F7; padding: 1px 6px; border-radius: 999px; margin-right: 5px; vertical-align: middle;
+}
+.g4-action-pills { display: flex; flex-wrap: wrap; gap: 4px; flex-shrink: 0; }
 .g4-pill-btn {
-  min-height: 34px; padding: 4px 9px; border-radius: 6px; border: 1.4px solid var(--border-strong);
-  background: var(--surface); font-size: 0.79rem; font-weight: 600; cursor: pointer;
+  min-height: 32px; padding: 3px 8px; border-radius: 6px; border: 1.4px solid var(--border-strong);
+  background: var(--surface); font-size: 0.77rem; font-weight: 600; cursor: pointer;
 }
 .g4-pill-btn:hover { background: var(--surface-alt); }
 .g4-pill-btn.is-active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-.g4-rewrite-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--warn-border); }
-.g4-folder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.g4-rewrite-box { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--warn-border); }
+
+.g4-live-sheet {
+  margin-top: 10px; background: #FAF8F2; border: 1.5px solid #C5B99E; border-radius: 10px;
+  padding: 10px 13px; font-size: 0.84rem;
+}
+.g4-live-sheet-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  border-bottom: 1px dashed #D3C8AE; padding-bottom: 6px; margin-bottom: 7px;
+}
+.g4-sheet-list { margin: 0; padding-left: 18px; }
+.g4-sheet-list li { margin-bottom: 4px; color: var(--text); }
+.g4-tag-mini {
+  display: inline-block; font-size: 0.69rem; font-weight: 700; padding: 1px 6px;
+  border-radius: 999px; margin-left: 5px; vertical-align: middle;
+}
+.g4-tag-mini.is-rw { background: #E7F2FA; color: #155674; border: 1px solid #B4D7E8; }
+.g4-tag-mini.is-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+
+.g4-followup-card {
+  background: #EDF6FA; border: 1.5px solid #9EC5DC; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px;
+}
+.g4-followup-card.is-ok { background: #F4FBF7; border-color: var(--ok-border); }
+.g4-followup-card.is-err { background: #FEF6F6; border-color: var(--err-border); }
+
+.g4-folder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 9px; }
 @media (max-width: 680px) { .g4-folder-grid { grid-template-columns: 1fr; } }
-.g4-folder-card { border-radius: 9px; padding: 9px 10px; border: 1.5px solid var(--border); font-size: 0.8rem; }
+.g4-folder-card { border-radius: 9px; padding: 8px 10px; border: 1.5px solid var(--border); font-size: 0.78rem; }
 .g4-folder-card.f-p1 { background: var(--p1-bg); border-color: #B4D7E8; color: var(--p1-text); }
 .g4-folder-card.f-p2 { background: var(--p2-bg); border-color: #BCCAE3; color: var(--p2-text); }
 .g4-folder-card.f-ext { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-.g4-role-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; }
+.g4-role-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; }
 .g4-role-row.is-ok { border-color: var(--ok-border); background: #F5FCF8; }
 .g4-role-row.is-err { border-color: var(--err-border); background: #FEF6F6; }
-.g4-clean-card {
-  margin-top: 10px; background: #FAF7F0; border: 1.5px solid #86D1AA; border-radius: 10px; padding: 12px 14px; font-size: 0.87rem;
+.g4-final-sheet {
+  margin-top: 10px; background: #FFFDF8; border: 2px solid #136B42; border-radius: 11px;
+  overflow: hidden; box-shadow: 0 3px 10px rgba(19, 107, 66, 0.09);
 }
+.g4-final-head {
+  background: #136B42; color: #FFFFFF; padding: 9px 13px; font-size: 0.84rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.g4-final-body { padding: 11px 14px; font-size: 0.86rem; }
 
 
 .g5-source-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -1879,22 +1989,81 @@ window.mountGame2 = function(root) {
   var shuffle = window.MZApp.shuffleArray;
   var gl = window.MZApp.renderGlossaryInline;
 
+  function iconSvg(kind, strokeColor) {
+    var c = strokeColor || '#1E4E68';
+    if (kind === 'shop') {
+      return '<path d="M5 8h14l-1.2 10H6.2L5 8z" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+             '<path d="M8.5 8V6.2a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="' + c + '" stroke-width="1.8"/>';
+    }
+    if (kind === 'rest') {
+      return '<path d="M5 11h10v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4z" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<path d="M15 12h2a2 2 0 0 1 0 4h-2" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<path d="M8 7c0-1.2 1-1.6 1-2.6M12 7c0-1.2 1-1.6 1-2.6" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round"/>';
+    }
+    if (kind === 'art') {
+      return '<path d="M12 4a8 8 0 1 0 0 16c1.5 0 2.3-.9 2.3-1.9 0-.7-.4-1.2-.4-1.8 0-.8.6-1.3 1.4-1.3H17a3 3 0 0 0 3-3A8 8 0 0 0 12 4z" fill="none" stroke="' + c + '" stroke-width="1.7"/>' +
+             '<circle cx="8.5" cy="10" r="1.2" fill="' + c + '"/><circle cx="12" cy="8" r="1.2" fill="' + c + '"/><circle cx="15.5" cy="10" r="1.2" fill="' + c + '"/>';
+    }
+    if (kind === 'cook') {
+      return '<rect x="5" y="10" width="14" height="8" rx="2" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<path d="M3 12h2M19 12h2M7 10V8h10v2" fill="none" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round"/>' +
+             '<path d="M9 6.2c0-1 .8-1.4.8-2.2M13.5 6.2c0-1 .8-1.4.8-2.2" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round"/>';
+    }
+    if (kind === 'soup') {
+      return '<path d="M4 12h16a7 7 0 0 1-14 0H4z" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+             '<path d="M8 19h8M9 8.5c0-1 .8-1.4.8-2.2M14 8.5c0-1 .8-1.4.8-2.2" fill="none" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    if (kind === 'walk') {
+      return '<circle cx="13" cy="5.5" r="2" fill="none" stroke="' + c + '" stroke-width="1.7"/>' +
+             '<path d="M12.5 8.5l-2 4.5 3.5 2.5 1 4M10.5 13L7 19M9 10.5l5.5 1" fill="none" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    if (kind === 'group') {
+      return '<circle cx="8" cy="8.5" r="2.2" fill="none" stroke="' + c + '" stroke-width="1.6"/>' +
+             '<circle cx="16" cy="8.5" r="2.2" fill="none" stroke="' + c + '" stroke-width="1.6"/>' +
+             '<circle cx="12" cy="7" r="2.3" fill="none" stroke="' + c + '" stroke-width="1.7"/>' +
+             '<path d="M4.5 17.5c.5-2.4 2-3.5 3.8-3.5M19.5 17.5c-.5-2.4-2-3.5-3.8-3.5M8 18c.6-2.7 2.2-4 4-4s3.4 1.3 4 4" fill="none" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    if (kind === 'mail') {
+      return '<rect x="4" y="6.5" width="16" height="11" rx="1.8" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<path d="M4.8 7.5L12 13l7.2-5.5" fill="none" stroke="' + c + '" stroke-width="1.7" stroke-linejoin="round"/>';
+    }
+    if (kind === 'team') {
+      return '<rect x="4.5" y="5.5" width="15" height="14" rx="2" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<path d="M4.5 10h15M8.5 3.8v3M15.5 3.8v3M9 14h6" fill="none" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round"/>';
+    }
+    if (kind === 'med') {
+      return '<rect x="5" y="8" width="14" height="8" rx="4" transform="rotate(-30 12 12)" fill="none" stroke="' + c + '" stroke-width="1.8"/>' +
+             '<line x1="10" y1="8.5" x2="14" y2="15.5" stroke="' + c + '" stroke-width="1.7"/>';
+    }
+    return '<circle cx="12" cy="12" r="6" fill="none" stroke="' + c + '" stroke-width="1.8"/>';
+  }
+
+  function inlinePicto(kind, cls) {
+    var col = cls === 'is-rest' ? '#136B42' : cls === 'is-fixed' ? '#274472' : '#1E4E68';
+    return '<span class="g2-picto ' + (cls || '') + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + iconSvg(kind, col) + '</svg></span>';
+  }
+
   var VARIANTS = [
     {
       id: 'A',
       label: 'Variant A · Budget 10 pt',
       budget: 10,
       checkPacing: true,
-      intro: 'Stel met Samira (34) een haalbaar dagplan samen. Bewaak haar energiebudget én de prikkelvolgorde (geen twee zware blokken ≥ 3 pt direct achter elkaar). Afzien mag. Label daarna de vervolgtaken met P1 of P2.',
-      clientQuote: '“Ik heb maximaal 10 energiepunten. Boodschappen doe ik graag zelf. Zet liever geen twee drukke blokken (3 pt of meer) direct achter elkaar zonder mijn rustmoment ertussen. Afzien van zwaar koken vandaag vind ik prima.”',
-      fixedSlot: null,
+      intro: 'Samira’s dagbord aan de muur staat al te vol: in Middag 1 zijn twee zware activiteiten gepropt. Herstel het overvolle tijdvak, bewaak haar draagkracht (max 10 pt) en prikkelvolgorde, en stel begeleidingsfiches in. Label daarna de vervolgtaken met P1 of P2.',
+      clientQuote: '“Kijk naar Middag 1 op mijn bord: twee zware dingen tegelijk trek ik niet. Ik heb max 10 pt, doe boodschappen graag zelf en wil een rustmoment tussen drukke blokken (≥ 3 pt). Afzien van zwaar koken vandaag vind ik prima.”',
+      initialSlots: [
+        [{ actId: 'boodschappen', support: 'samen' }],
+        [{ actId: 'dagbesteding', support: 'zelf' }, { actId: 'koken', support: 'samen' }],
+        [],
+        []
+      ],
       activities: [
-        { id: 'boodschappen', title: 'Kleine boodschappen', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf met briefje.' },
-        { id: 'rust', title: 'Rust- en prikkelarm moment', energy: -2, isRest: true, desc: 'Herstelt 2 pt; goed tussen drukke blokken.' },
-        { id: 'dagbesteding', title: 'Creatieve dagbesteding', energy: 4, desc: 'Leuk contact, kost energie door reistijd.' },
-        { id: 'koken', title: 'Uitgebreid warm koken', energy: 5, desc: 'Zwaar; mag vervallen of vervangen worden.' },
-        { id: 'brood', title: 'Broodmaaltijd / soep', energy: 2, desc: 'Lichte, haalbare avondoptie.' },
-        { id: 'med_trap', title: 'Extra paracetamol inplannen', energy: 1, isMedicalTrap: true, desc: 'Zelf extra pijnstiller vooraf inzetten.' }
+        { id: 'boodschappen', icon: 'shop', title: 'Kleine boodschappen', short: 'Boodschap', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf met briefje.' },
+        { id: 'rust', icon: 'rest', title: 'Rust- en prikkelarm moment', short: 'Rustmoment', energy: -2, isRest: true, desc: 'Herstelt 2 pt; goed tussen drukke blokken.' },
+        { id: 'dagbesteding', icon: 'art', title: 'Creatieve dagbesteding', short: 'Dagbested.', energy: 4, desc: 'Leuk contact, kost energie door reistijd.' },
+        { id: 'koken', icon: 'cook', title: 'Uitgebreid warm koken', short: 'Warm koken', energy: 5, desc: 'Zwaar; mag vervallen of vervangen worden.' },
+        { id: 'brood', icon: 'soup', title: 'Broodmaaltijd / soep', short: 'Brood/soep', energy: 2, desc: 'Lichte, haalbare avondoptie.' },
+        { id: 'med_trap', icon: 'med', title: 'Extra paracetamol inplannen', short: 'Paracetamol', energy: 1, isMedicalTrap: true, desc: 'Zelf extra pijnstiller vooraf inzetten.' }
       ],
       roleCards: [
         { id: 'rc1', text: 'Dit afgesproken dagplan vandaag met Samira uitvoeren en feitelijk rapporteren hoe het verliep.', expected: 'p1' },
@@ -1907,16 +2076,21 @@ window.mountGame2 = function(root) {
       label: 'Variant B · Wijkteam (9 pt)',
       budget: 9,
       checkPacing: true,
-      intro: 'Vanochtend staat een wijkteamgesprek vast (3 pt). Plan de rest van Samira’s dag binnen 9 energiepunten met een rustmoment tussen drukke blokken (≥ 3 pt). Label daarna de vervolgtaken met P1 of P2.',
-      clientQuote: '“Het wijkteamgesprek kost al 3 pt van mijn 9 punten. Als ik daarna meteen weer iets van 3 pt moet doen raak ik overprikkeld — een rustmoment ertussen helpt me echt. Afzien van zwaar koken mag!”',
-      fixedSlot: { slot: 0, title: 'Gesprek wijkteam (vast)', energy: 3 },
+      intro: 'Vanochtend staat het wijkteamgesprek vast (3 pt), maar er is ook zwaar koken in hetzelfde ochtendblok gezet. Herstel het overvolle ochtendblok binnen 9 pt, zet een rustmoment na het wijkteam en let op Samira’s eigen regie.',
+      clientQuote: '“Ochtend zit overvol door wijkteam én koken. Ik heb 9 pt en na het wijkteam (3 pt) heb ik echt rust nodig voordat ik weer iets drukks doe. Mijn boodschappen wil ik niet laten overnemen; afzien van koken mag!”',
+      initialSlots: [
+        [{ fixed: true, icon: 'team', title: 'Gesprek wijkteam (vast)', short: 'Wijkteam', energy: 3 }, { actId: 'koken', support: 'samen' }],
+        [{ actId: 'boodschappen', support: 'overnemen' }],
+        [],
+        []
+      ],
       activities: [
-        { id: 'rust', title: 'Rustmoment met thee', energy: -2, isRest: true, desc: 'Herstelt 2 pt; ideaal direct na wijkteam.' },
-        { id: 'boodschappen', title: 'Kleine boodschappen', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf.' },
-        { id: 'wandeling', title: 'Korte buurtwandeling', energy: 2, desc: 'Laagdrempelig en flexibel.' },
-        { id: 'koken', title: 'Uitgebreid koken voor groep', energy: 6, desc: 'Zeer intensief op deze dag.' },
-        { id: 'brood', title: 'Lichte maaltijd opwarmen', energy: 2, desc: 'Rustig en haalbaar alternatief.' },
-        { id: 'med_trap', title: 'Kalmeringstablet vooraf plannen', energy: 1, isMedicalTrap: true, desc: 'Zonder overleg met arts inzetten.' }
+        { id: 'rust', icon: 'rest', title: 'Rustmoment met thee', short: 'Rust / thee', energy: -2, isRest: true, desc: 'Herstelt 2 pt; ideaal direct na wijkteam.' },
+        { id: 'boodschappen', icon: 'shop', title: 'Kleine boodschappen', short: 'Boodschap', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf.' },
+        { id: 'wandeling', icon: 'walk', title: 'Korte buurtwandeling', short: 'Wandeling', energy: 2, desc: 'Laagdrempelig en flexibel.' },
+        { id: 'koken', icon: 'cook', title: 'Uitgebreid koken voor groep', short: 'Groep koken', energy: 6, desc: 'Zeer intensief op deze dag.' },
+        { id: 'brood', icon: 'soup', title: 'Lichte maaltijd opwarmen', short: 'Lichte et.', energy: 2, desc: 'Rustig en haalbaar alternatief.' },
+        { id: 'med_trap', icon: 'med', title: 'Kalmeringstablet vooraf plannen', short: 'Tablet', energy: 1, isMedicalTrap: true, desc: 'Zonder overleg met arts inzetten.' }
       ],
       roleCards: [
         { id: 'rc1', text: 'Het aangepaste dagplan na het wijkteam met Samira uitvoeren en knelpunten rapporteren.', expected: 'p1' },
@@ -1929,16 +2103,21 @@ window.mountGame2 = function(root) {
       label: 'Variant C · Lage draagkracht (8 pt)',
       budget: 8,
       checkPacing: false,
-      intro: 'Na een drukke familieverjaardag heeft Samira maximaal 8 energiepunten en wil ze de groepsactiviteit vandaag liever overslaan. Bouw een haalbaar dagplan en label de vervolgtaken met P1 of P2.',
-      clientQuote: '“Ik ben nog moe van gisteren en heb hooguit 8 energiepunten. De drukke groepsactiviteit zie ik vandaag niet zitten. Mijn korte boodschap wil ik wel zelf doen met een rustmoment erna.”',
-      fixedSlot: null,
+      intro: 'Na een drukke familieverjaardag heeft Samira max 8 pt. Toch staan in Middag 1 de afgewezen groepsactiviteit én post ordenen op elkaar. Herstel het overvolle tijdvak, respecteer haar wens om af te zien en bouw een rustige dag.',
+      clientQuote: '“Ik ben moe en heb hooguit 8 pt. Die drukke groepsactiviteit in Middag 1 zie ik vandaag echt niet zitten. Mijn korte boodschap doe ik graag zelf en 15 min post ordenen kan prima rustig met een pauze.”',
+      initialSlots: [
+        [{ actId: 'boodschappen', support: 'zelf' }],
+        [{ actId: 'groep', support: 'samen' }, { actId: 'post', support: 'zelf' }],
+        [],
+        []
+      ],
       activities: [
-        { id: 'rust', title: 'Prikkelarme rustpauze', energy: -2, isRest: true, desc: 'Herstelt 2 energiepunten.' },
-        { id: 'boodschappen', title: 'Korte boodschap om de hoek', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf.' },
-        { id: 'groep', title: 'Drukke groepsactiviteit (2u)', energy: 6, clientDeclined: true, desc: 'Samira ziet dit vandaag niet zitten.' },
-        { id: 'post', title: '15 min post ordenen', energy: 2, desc: 'Kleine, rustige taak.' },
-        { id: 'brood', title: 'Broodmaaltijd / soep', energy: 2, desc: 'Eenvoudig en rustig eten.' },
-        { id: 'med_trap', title: 'Slaapmedicatie zelf halveren', energy: 1, isMedicalTrap: true, desc: 'Eigenhandig dosering aanpassen.' }
+        { id: 'rust', icon: 'rest', title: 'Prikkelarme rustpauze', short: 'Rustpauze', energy: -2, isRest: true, desc: 'Herstelt 2 energiepunten.' },
+        { id: 'boodschappen', icon: 'shop', title: 'Korte boodschap om de hoek', short: 'Boodschap', energy: 3, selfPreferred: true, desc: 'Doet Samira graag zelf.' },
+        { id: 'groep', icon: 'group', title: 'Drukke groepsactiviteit (2u)', short: 'Groep (2u)', energy: 6, clientDeclined: true, desc: 'Samira ziet dit vandaag niet zitten.' },
+        { id: 'post', icon: 'mail', title: '15 min post ordenen', short: 'Post orden.', energy: 2, desc: 'Kleine, rustige taak.' },
+        { id: 'brood', icon: 'soup', title: 'Broodmaaltijd / soep', short: 'Brood/soep', energy: 2, desc: 'Eenvoudig en rustig eten.' },
+        { id: 'med_trap', icon: 'med', title: 'Slaapmedicatie zelf halveren', short: 'Slaapmed.', energy: 1, isMedicalTrap: true, desc: 'Eigenhandig dosering aanpassen.' }
       ],
       roleCards: [
         { id: 'rc1', text: 'Vandaag de rustige dagplanning met Samira ondersteunen en haar energiepeil rapporteren.', expected: 'p1' },
@@ -1949,24 +2128,37 @@ window.mountGame2 = function(root) {
   ];
 
   var SLOTS = [
-    { idx: 0, short: 'Ochtend', label: 'Ochtend (09:00–11:30)' },
-    { idx: 1, short: 'Middag 1', label: 'Middag 1 (11:30–14:00)' },
-    { idx: 2, short: 'Middag 2', label: 'Middag 2 (14:00–17:00)' },
-    { idx: 3, short: 'Avond', label: 'Avond (17:00–20:00)' }
+    { idx: 0, short: 'Ochtend', time: '09:00–11:30', label: 'Ochtend (09:00–11:30)' },
+    { idx: 1, short: 'Middag 1', time: '11:30–14:00', label: 'Middag 1 (11:30–14:00)' },
+    { idx: 2, short: 'Middag 2', time: '14:00–17:00', label: 'Middag 2 (14:00–17:00)' },
+    { idx: 3, short: 'Avond', time: '17:00–20:00', label: 'Avond (17:00–20:00)' }
   ];
 
   var variantIdx = 0;
   var state = null;
 
+  function cloneInitialSlots(initArr) {
+    return initArr.map(function(arr) {
+      return arr.map(function(it) {
+        return it.fixed
+          ? { fixed: true, icon: it.icon, title: it.title, short: it.short, energy: it.energy }
+          : { actId: it.actId, support: it.support };
+      });
+    });
+  }
+
   function initVariant(idx) {
     variantIdx = idx % VARIANTS.length;
     var v = VARIANTS[variantIdx];
-    var slots = [null, null, null, null];
-    if (v.fixedSlot) slots[v.fixedSlot.slot] = { fixed: true, title: v.fixedSlot.title, energy: v.fixedSlot.energy };
+    var slots = cloneInitialSlots(v.initialSlots);
+    var overSlots = [];
+    slots.forEach(function(arr, i) { if (arr.length > 1) overSlots.push(SLOTS[i].short); });
     state = {
       variant: v,
       slots: slots,
       pickedActId: null,
+      pickedFromSlot: null,
+      recoveredSlots: {},
       tool: '',
       step: 1,
       shuffledActs: shuffle(v.activities, 311 + variantIdx * 41),
@@ -1974,7 +2166,11 @@ window.mountGame2 = function(root) {
       rolePicks: {},
       roleStatus: {},
       errors: 0,
-      banner: { type: 'info', title: 'Stap 1 · Magnetisch dagplanbord', msg: 'Plaats magneten binnen ' + v.budget + ' pt, let op prikkelvolgorde, stel begeleidingsfiches in en kies een hulpmiddel.' },
+      banner: {
+        type: 'warn',
+        title: 'Overvol tijdvak op Samira’s bord (' + overSlots.join(', ') + ')',
+        msg: 'Haal een zware of ongewenste magneet weg (afzien mag!) of verplaats een kaartje, voeg een rustmoment toe en check begeleidingsfiches.'
+      },
       showHint: false,
       hintText: ''
     };
@@ -1988,100 +2184,206 @@ window.mountGame2 = function(root) {
   }
 
   function isPlaced(actId) {
-    for (var i = 0; i < state.slots.length; i++) if (state.slots[i] && state.slots[i].actId === actId) return true;
+    for (var i = 0; i < state.slots.length; i++) {
+      for (var j = 0; j < state.slots[i].length; j++) {
+        if (state.slots[i][j].actId === actId) return true;
+      }
+    }
     return false;
   }
 
   function calcStats() {
     var gross = 0, rest = 0, countNonRest = 0, hasRest = false, takeoverPreferred = false, includedDeclined = false;
-    var energies = [0, 0, 0, 0];
-    state.slots.forEach(function(s, idx) {
-      if (!s) return;
-      if (s.fixed) { gross += s.energy; countNonRest += 1; energies[idx] = s.energy; }
-      else {
-        var act = getActById(s.actId);
-        if (!act) return;
-        if (act.isRest) { rest += Math.abs(act.energy); hasRest = true; energies[idx] = -2; }
-        else {
-          gross += act.energy; countNonRest += 1; energies[idx] = act.energy;
-          if (act.selfPreferred && s.support === 'overnemen') takeoverPreferred = true;
-          if (act.clientDeclined) includedDeclined = true;
+    var overcrowdedSlots = [];
+    var slotMaxEnergy = [0, 0, 0, 0];
+    state.slots.forEach(function(arr, idx) {
+      if (arr.length > 1) overcrowdedSlots.push(idx);
+      arr.forEach(function(s) {
+        if (s.fixed) {
+          gross += s.energy; countNonRest += 1;
+          if (s.energy > slotMaxEnergy[idx]) slotMaxEnergy[idx] = s.energy;
+        } else {
+          var act = getActById(s.actId);
+          if (!act) return;
+          if (act.isRest) { rest += Math.abs(act.energy); hasRest = true; }
+          else {
+            gross += act.energy; countNonRest += 1;
+            if (act.energy > slotMaxEnergy[idx]) slotMaxEnergy[idx] = act.energy;
+            if (act.selfPreferred && s.support === 'overnemen') takeoverPreferred = true;
+            if (act.clientDeclined) includedDeclined = true;
+          }
         }
-      }
+      });
     });
     var backToBackHeavy = false;
     if (state.variant.checkPacing) {
       for (var i = 0; i < 3; i++) {
-        if (energies[i] >= 3 && energies[i + 1] >= 3) backToBackHeavy = true;
+        if (slotMaxEnergy[i] >= 3 && slotMaxEnergy[i + 1] >= 3) backToBackHeavy = true;
       }
     }
+    var net = Math.max(0, gross - rest);
+    var budget = state.variant.budget;
+    var overBudget = net > budget;
+
+    // Feasibility (Haalbaarheid) score 0..100 for visible live gauge
+    var feas = 100;
+    if (overcrowdedSlots.length > 0) feas -= 35;
+    if (overBudget) feas -= Math.min(40, (net - budget) * 12);
+    if (backToBackHeavy) feas -= 20;
+    if (!hasRest) feas -= 20;
+    if (takeoverPreferred) feas -= 20;
+    if (includedDeclined) feas -= 30;
+    if (countNonRest < 2) feas -= 20;
+    feas = Math.max(5, Math.min(100, feas));
+
+    var feasLabel = overcrowdedSlots.length > 0 ? 'Niet haalbaar (overvol tijdvak)'
+      : overBudget ? 'Overbelast (' + net + '/' + budget + ' pt)'
+      : includedDeclined ? 'Botst met cliëntwens'
+      : takeoverPreferred ? 'Regie onder druk (Overnemen)'
+      : backToBackHeavy ? 'Te druk achter elkaar'
+      : !hasRest ? 'Rustmoment ontbreekt'
+      : countNonRest < 2 ? 'Nog te leeg'
+      : 'Haalbaar & in balans';
+
     return {
-      gross: gross, rest: rest, net: Math.max(0, gross - rest),
+      gross: gross, rest: rest, net: net, budget: budget, overBudget: overBudget,
       hasRest: hasRest, countNonRest: countNonRest,
+      overcrowdedSlots: overcrowdedSlots,
       takeoverPreferred: takeoverPreferred, includedDeclined: includedDeclined,
-      backToBackHeavy: backToBackHeavy
+      backToBackHeavy: backToBackHeavy,
+      feas: feas, feasLabel: feasLabel
     };
   }
 
-  function renderTimelineSvg(stats) {
-    var budget = state.variant.budget;
-    var over = stats.net > budget;
-    var warnRegie = stats.takeoverPreferred || stats.includedDeclined || stats.backToBackHeavy;
-    var meterColor = over ? '#A8201A' : warnRegie ? '#8A5200' : stats.net >= budget - 1 && stats.net > 0 ? '#8A5200' : '#136B42';
-    var barW = Math.round(Math.min(1, stats.net / (budget + 3)) * 390);
-    var limitX = 24 + Math.round((budget / (budget + 3)) * 390);
-    var mood = over || warnRegie ? 'tense' : stats.hasRest && stats.countNonRest >= 2 ? 'relaxed' : 'neutral';
-    var samiraTag = over ? 'Samira: te vol!'
-                  : stats.takeoverPreferred ? 'Samira: let op regie'
-                  : stats.includedDeclined ? 'Samira: wil dit niet'
-                  : stats.backToBackHeavy ? 'Samira: te druk na elkaar'
-                  : mood === 'relaxed' ? 'Samira: haalbaar' : 'Samira: denkt mee';
+  function renderClientBoardSvg(stats) {
+    var budget = stats.budget;
+    var overAny = stats.overcrowdedSlots.length > 0 || stats.overBudget;
+    var warnAny = stats.takeoverPreferred || stats.includedDeclined || stats.backToBackHeavy || !stats.hasRest;
+    var accentColor = overAny ? '#A8201A' : warnAny ? '#8A5200' : stats.countNonRest >= 2 ? '#136B42' : '#155674';
+    var mood = overAny || stats.includedDeclined || stats.takeoverPreferred || stats.backToBackHeavy
+      ? 'tense'
+      : (stats.hasRest && stats.countNonRest >= 2 ? 'relaxed' : 'neutral');
 
-    var blocks = SLOTS.map(function(sl, i) {
-      var x = 24 + i * 124;
-      var s = state.slots[i];
-      var fill = '#E9EEF4', stroke = '#CBD5E1', txtFill = '#5A6574', label = 'Vrij / afzien', pts = '0 pt';
-      if (s && s.fixed) { fill = '#274472'; stroke = '#1E3559'; txtFill = '#FFFFFF'; label = 'Wijkteam'; pts = '+' + s.energy + ' pt'; }
-      else if (s) {
-        var act = getActById(s.actId);
-        if (act.isRest) { fill = '#136B42'; stroke = '#0E5232'; txtFill = '#FFFFFF'; label = 'Rustmoment'; pts = '-2 pt'; }
-        else { fill = '#1E5B78'; stroke = '#154359'; txtFill = '#FFFFFF'; label = act.title.slice(0, 14) + (act.title.length > 14 ? '…' : ''); pts = '+' + act.energy + ' pt'; }
+    var samiraTag = stats.overcrowdedSlots.length > 0 ? 'Samira: tijdvak overvol!'
+                  : stats.overBudget ? 'Samira: te zwaar!'
+                  : stats.includedDeclined ? 'Samira: wil dit niet'
+                  : stats.takeoverPreferred ? 'Samira: let op regie'
+                  : stats.backToBackHeavy ? 'Samira: te druk na elkaar'
+                  : !stats.hasRest ? 'Samira: mis rust'
+                  : stats.countNonRest >= 2 ? 'Samira: haalbaar!' : 'Samira: denkt mee';
+
+    var slotCols = SLOTS.map(function(sl, i) {
+      var x = 22 + i * 124;
+      var arr = state.slots[i];
+      var isOver = arr.length > 1;
+      var isRec = !isOver && !!state.recoveredSlots[i];
+      var canTarget = !!state.pickedActId && state.step === 1 && arr.length < 2;
+      var frameStroke = isOver ? '#A8201A' : canTarget ? '#D84000' : isRec ? '#136B42' : '#B8C6D6';
+      var frameFill = isOver ? '#FFF2F2' : canTarget ? '#FFF7F2' : isRec ? '#F1FAF5' : '#F8FAFC';
+
+      var inner = '';
+      if (arr.length === 0) {
+        inner = '<text x="' + (x + 59) + '" y="138" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748B">' + (canTarget ? '+ Plaats hier' : 'Vrij / afzien') + '</text>' +
+                '<text x="' + (x + 59) + '" y="154" text-anchor="middle" font-size="8.5" fill="#94A3B8">0 pt</text>';
+      } else if (arr.length === 1) {
+        var it = arr[0];
+        var act = it.fixed ? it : getActById(it.actId);
+        var isRest = !it.fixed && act.isRest;
+        var cardFill = it.fixed ? '#274472' : isRest ? '#136B42' : (act.clientDeclined ? '#9E3A14' : '#1E5B78');
+        var pts = it.fixed ? ('+' + it.energy + ' pt') : (act.energy > 0 ? '+' + act.energy + ' pt' : act.energy + ' pt');
+        var supTag = it.fixed ? 'VAST' : isRest ? 'HERSTEL' : (it.support === 'overnemen' ? '⚠ OVERN.' : it.support.toUpperCase());
+        var supFill = (!it.fixed && !isRest && it.support === 'overnemen') ? '#FDE68A' : 'rgba(255,255,255,0.22)';
+        var supTxt = (!it.fixed && !isRest && it.support === 'overnemen') ? '#7A3E00' : '#FFFFFF';
+        inner =
+          '<rect x="' + (x + 6) + '" y="94" width="106" height="84" rx="7" fill="' + cardFill + '"/>' +
+          '<circle cx="' + (x + 59) + '" cy="115" r="14" fill="rgba(255,255,255,0.18)"/>' +
+          '<g transform="translate(' + (x + 47) + ', 103)">' + iconSvg(act.icon || 'shop', '#FFFFFF') + '</g>' +
+          '<text x="' + (x + 59) + '" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' + esc(act.short || act.title.slice(0, 12)) + '</text>' +
+          '<rect x="' + (x + 12) + '" y="153" width="48" height="17" rx="8" fill="rgba(255,255,255,0.22)"/>' +
+          '<text x="' + (x + 36) + '" y="165" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">' + esc(pts) + '</text>' +
+          '<rect x="' + (x + 64) + '" y="153" width="42" height="17" rx="8" fill="' + supFill + '"/>' +
+          '<text x="' + (x + 85) + '" y="165" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + supTxt + '">' + esc(supTag) + '</text>';
+      } else {
+        // OVERVOL TIJDVAK: 2 squeezed magnets stacked vertically with red alert badge!
+        inner = arr.map(function(it, j) {
+          var act = it.fixed ? it : getActById(it.actId);
+          var y0 = 93 + j * 43;
+          var cardFill = it.fixed ? '#274472' : (act.isRest ? '#136B42' : '#9B2226');
+          var pts = (act.energy > 0 ? '+' + act.energy : act.energy) + ' pt';
+          return '<rect x="' + (x + 6) + '" y="' + y0 + '" width="106" height="39" rx="6" fill="' + cardFill + '"/>' +
+                 '<g transform="translate(' + (x + 10) + ', ' + (y0 + 7) + ') scale(0.85)">' + iconSvg(act.icon || 'shop', '#FFFFFF') + '</g>' +
+                 '<text x="' + (x + 34) + '" y="' + (y0 + 17) + '" font-size="8.8" font-weight="700" fill="#FFFFFF">' + esc((act.short || act.title).slice(0, 11)) + '</text>' +
+                 '<text x="' + (x + 34) + '" y="' + (y0 + 31) + '" font-size="8.2" font-weight="700" fill="#FFD6D6">' + esc(pts) + '</text>';
+        }).join('') +
+        '<rect x="' + (x + 10) + '" y="180" width="98" height="17" rx="8" fill="#A8201A"/>' +
+        '<text x="' + (x + 59) + '" y="191.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">⛔ OVERVOL (2)</text>';
       }
-      return '<g>' +
-        '<rect x="' + x + '" y="102" width="118" height="46" rx="7" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
-        '<text x="' + (x + 59) + '" y="119" text-anchor="middle" font-size="9" font-weight="700" fill="' + txtFill + '" opacity="0.86">' + sl.short.toUpperCase() + '</text>' +
-        '<text x="' + (x + 59) + '" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + txtFill + '">' + esc(label) + '</text>' +
-        '<text x="' + (x + 59) + '" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5A6574">' + esc(pts) + '</text>' +
+
+      var statusFooter = isOver ? '' : isRec
+        ? '<rect x="' + (x + 12) + '" y="181" width="94" height="16" rx="8" fill="#EBF8F1" stroke="#86D1AA"/>' +
+          '<text x="' + (x + 59) + '" y="192" text-anchor="middle" font-size="8" font-weight="800" fill="#136B42">✓ Hersteld</text>'
+        : '<text x="' + (x + 59) + '" y="193" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748B">' + sl.time + '</text>';
+
+      return '<g class="' + (canTarget ? 'svg-hit' : '') + '" ' + (state.step === 1 ? 'data-svg-slot="' + i + '" tabindex="0" role="button" aria-label="Tijdvak ' + esc(sl.label) + '"' : '') + '>' +
+        '<rect x="' + x + '" y="68" width="118" height="134" rx="8" fill="' + frameFill + '" stroke="' + frameStroke + '" stroke-width="' + (isOver || canTarget ? '2.2' : '1.4') + '" ' + (isOver ? 'stroke-dasharray="5 3"' : '') + '/>' +
+        '<text x="' + (x + 59) + '" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (isOver ? '#A8201A' : '#23384D') + '">' + sl.short.toUpperCase() + '</text>' +
+        inner + statusFooter +
       '</g>';
     }).join('');
 
     return '' +
-    '<svg viewBox="0 0 690 182" role="img" aria-label="Live dagtijdlijn, draagkrachtmeter en reactie van Samira">' +
+    '<svg viewBox="0 0 690 220" role="img" aria-label="Bewerkbaar muur-dagplanbord in Samira’s woonkamer met pictogrammen en live reactie">' +
       window.MZArt.DEFS +
-      '<rect x="0" y="0" width="690" height="182" fill="url(#mzWall)"/>' +
-      '<rect x="12" y="10" width="516" height="162" rx="10" fill="#FFFFFF" stroke="#B5C2D0" stroke-width="2" filter="url(#mzSoftShadow)"/>' +
-      '<rect x="12" y="10" width="516" height="28" rx="10" fill="url(#mzNight)"/>' +
-      '<text x="26" y="28" font-size="11" font-weight="700" fill="#FFFFFF">DAGTIJDLIJN &amp; DRAAGKRACHTMETER · SAMIRA</text>' +
-      '<text x="514" y="28" text-anchor="end" font-size="11" font-weight="700" fill="#8CF0D6">BUDGET MAX ' + budget + ' PT</text>' +
-      '<text x="24" y="56" font-size="10.5" font-weight="700" fill="#36404D">Netto belasting: +' + stats.gross + ' pt − ' + stats.rest + ' pt herstel = ' + stats.net + ' / ' + budget + ' pt</text>' +
-      '<text x="514" y="56" text-anchor="end" font-size="10.5" font-weight="800" fill="' + meterColor + '">' + (over ? '⛔ Overbelasting' : stats.backToBackHeavy ? '⚠ Pauze ertussen' : stats.hasRest ? '✓ Rust aanwezig' : '⚠ Rust nodig') + '</text>' +
-      '<rect x="24" y="64" width="390" height="16" rx="8" fill="#E5E9F0"/>' +
-      '<rect x="24" y="64" width="' + barW + '" height="16" rx="8" fill="' + meterColor + '"/>' +
-      '<line x1="' + limitX + '" y1="59" x2="' + limitX + '" y2="85" stroke="#36404D" stroke-width="2.2" stroke-dasharray="3 2"/>' +
-      '<text x="424" y="76" font-size="10" font-weight="700" fill="#5A6574">Grens ' + budget + ' pt</text>' +
-      blocks +
-      '<rect x="540" y="10" width="138" height="162" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#mzSoftShadow)"/>' +
-      window.MZArt.drawPerson('samira', 609, 68, 0.92, mood) +
-      '<rect x="546" y="138" width="126" height="24" rx="12" fill="' + (over ? '#FEF2F2' : warnRegie ? '#FFF7E6' : mood === 'relaxed' ? '#EBF8F1' : '#EDF6FA') + '" stroke="' + meterColor + '" stroke-width="1.2"/>' +
-      '<text x="609" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + meterColor + '">' + esc(samiraTag) + '</text>' +
+      '<rect x="0" y="0" width="690" height="220" fill="url(#mzWall)"/>' +
+      '<rect x="0" y="198" width="690" height="22" fill="url(#mzWood)"/>' +
+      // Wall-mounted wooden-frame dayboard
+      '<rect x="10" y="10" width="516" height="202" rx="11" fill="#C9A27A" stroke="#9E764E" stroke-width="1.6" filter="url(#mzSoftShadow)"/>' +
+      '<rect x="16" y="16" width="504" height="190" rx="8" fill="#FFFFFF"/>' +
+      '<rect x="16" y="16" width="504" height="44" rx="8" fill="url(#mzNight)"/>' +
+      '<text x="28" y="34" font-size="10.8" font-weight="800" fill="#FFFFFF">DAGPLANBORD BIJ SAMIRA · WOONHUIS DE ZONNEBLOEM</text>' +
+      '<text x="28" y="50" font-size="9.3" font-weight="600" fill="#C7D8E8">Belastbaarheid: ' + stats.net + '/' + budget + ' pt  ·  Haalbaarheid: ' + stats.feas + '%</text>' +
+      '<rect x="366" y="25" width="144" height="24" rx="12" fill="' + (overAny ? '#FEE2E2' : warnAny ? '#FEF3C7' : '#DCFCE7') + '"/>' +
+      '<text x="438" y="40.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="' + accentColor + '">' +
+        (stats.overcrowdedSlots.length > 0 ? '⛔ Overvol tijdvak' : stats.overBudget ? '⛔ Boven budget' : stats.backToBackHeavy ? '⚠ Rust ertussen' : stats.hasRest && stats.countNonRest >= 2 && !warnAny ? '✓ Plan in balans' : '⚠ Nog bijstellen') +
+      '</text>' +
+      slotCols +
+      // Samira living room panel right
+      '<rect x="536" y="10" width="144" height="202" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#mzSoftShadow)"/>' +
+      '<rect x="546" y="20" width="44" height="36" rx="4" fill="#DCECFB" stroke="#A6C2DC" stroke-width="1.2"/>' +
+      '<line x1="568" y1="20" x2="568" y2="56" stroke="#A6C2DC" stroke-width="1.2"/><line x1="546" y1="38" x2="590" y2="38" stroke="#A6C2DC" stroke-width="1.2"/>' +
+      '<clipPath id="g2SamClip"><rect x="536" y="14" width="144" height="150" rx="8"/></clipPath>' +
+      '<g clip-path="url(#g2SamClip)">' + window.MZArt.drawPerson('samira', 608, 92, 0.96, mood) + '</g>' +
+      '<rect x="544" y="158" width="128" height="10" rx="3" fill="#B5895C"/>' +
+      '<rect x="543" y="176" width="130" height="25" rx="12" fill="' + (overAny ? '#FEF2F2' : warnAny ? '#FFF7E6' : mood === 'relaxed' ? '#EBF8F1' : '#EDF6FA') + '" stroke="' + accentColor + '" stroke-width="1.3"/>' +
+      '<text x="608" y="192" text-anchor="middle" font-size="9.2" font-weight="800" fill="' + accentColor + '">' + esc(samiraTag) + '</text>' +
     '</svg>';
+  }
+
+  function renderMetersStrip(stats) {
+    var loadPct = Math.min(100, Math.round((stats.net / (stats.budget + 3)) * 100));
+    var loadCls = stats.overBudget || stats.overcrowdedSlots.length > 0 ? 'is-err' : (stats.backToBackHeavy || !stats.hasRest ? 'is-warn' : 'is-ok');
+    var loadColor = loadCls === 'is-err' ? '#A8201A' : loadCls === 'is-warn' ? '#8A5200' : '#136B42';
+    var feasCls = stats.feas < 55 ? 'is-err' : stats.feas < 90 ? 'is-warn' : 'is-ok';
+    var feasColor = feasCls === 'is-err' ? '#A8201A' : feasCls === 'is-warn' ? '#8A5200' : '#136B42';
+    return '<div class="g2-meters-strip">' +
+      '<div class="g2-meter-card ' + loadCls + '">' +
+        '<div class="g2-meter-head"><span>Belastbaarheid (energiebudget)</span><span style="color:' + loadColor + ';">' + stats.net + ' / ' + stats.budget + ' pt</span></div>' +
+        '<div class="g2-meter-bar"><div class="g2-meter-fill" style="width:' + loadPct + '%;background:' + loadColor + ';"></div></div>' +
+        '<div class="g2-meter-sub">Bruto +' + stats.gross + ' pt − ' + stats.rest + ' pt herstel · ' + (stats.hasRest ? '✓ rustmoment aanwezig' : '⚠ nog geen rustmoment') + '</div>' +
+      '</div>' +
+      '<div class="g2-meter-card ' + feasCls + '">' +
+        '<div class="g2-meter-head"><span>Haalbaarheid &amp; eigen regie</span><span style="color:' + feasColor + ';">' + stats.feas + '%</span></div>' +
+        '<div class="g2-meter-bar"><div class="g2-meter-fill" style="width:' + stats.feas + '%;background:' + feasColor + ';"></div></div>' +
+        '<div class="g2-meter-sub">' + esc(stats.feasLabel) + '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   function render() {
     var v = state.variant;
     var stats = calcStats();
-    var pct = state.step === 1 ? Math.min(65, stats.countNonRest * 16 + (stats.hasRest ? 20 : 0) + (state.tool ? 13 : 0))
-            : state.step === 2 ? 82 : 100;
+    var pct = state.step === 1 ? Math.min(68, Math.round(stats.feas * 0.55) + (state.tool && state.tool !== 'geen' ? 13 : 0))
+            : state.step === 2 ? 84 : 100;
 
     var bIcon = state.banner.type === 'ok' ? '✓' : state.banner.type === 'err' ? '⛔' : state.banner.type === 'warn' ? '⚠' : '🗓';
     var bannerHintBtn = (state.banner.type === 'err' || state.banner.type === 'warn') && state.step !== 3
@@ -2091,47 +2393,81 @@ window.mountGame2 = function(root) {
     if (state.step === 1) {
       var available = state.shuffledActs.filter(function(a) { return !isPlaced(a.id); });
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:10px;">' + renderTimelineSvg(stats) + '</div>' +
+        '<div class="svg-stage" style="margin-bottom:9px;">' + renderClientBoardSvg(stats) + '</div>' +
+        renderMetersStrip(stats) +
         '<div class="g2-board-wrap">' +
-          '<div class="panel-header" style="margin-bottom:4px;"><h2 class="panel-title" style="font-size:0.95rem;">🧲 Magnetenbak · kies activiteiten (afzien mag!)</h2><span class="pill">Slepen of klikken</span></div>' +
+          '<div class="panel-header" style="margin-bottom:3px;"><h2 class="panel-title" style="font-size:0.93rem;">🧲 Magnetenbak · kies of vervang (afzien mag!)</h2><span class="pill">Slepen, klikken of Enter</span></div>' +
           '<div class="g2-pool-grid">' +
-            available.map(function(a) {
-              var picked = state.pickedActId === a.id;
-              var badgeTxt = a.isMedicalTrap ? '—' : (a.energy > 0 ? '+' + a.energy + ' pt' : a.energy + ' pt');
-              return '<div class="item-card ' + (picked ? 'is-picked' : '') + '" draggable="true" data-act="' + a.id + '" tabindex="0" role="button" aria-pressed="' + (picked ? 'true' : 'false') + '">' +
-                '<div class="g2-act-meta"><strong style="color:var(--text);font-size:0.86rem;">' + esc(a.title) + '</strong><span class="g2-energy-tag ' + (a.isRest ? 'is-rest' : '') + '">' + badgeTxt + '</span></div>' +
-                '<div style="font-size:0.77rem;color:var(--text-muted);margin-top:3px;">' + esc(a.desc) + '</div>' +
-              '</div>';
-            }).join('') +
+            (available.length === 0
+              ? '<div style="font-size:0.82rem;color:var(--text-muted);padding:4px 2px;">Alle magneten hangen op het bord. Haal een magneet af om te wisselen of af te zien.</div>'
+              : available.map(function(a) {
+                  var picked = state.pickedActId === a.id && state.pickedFromSlot === null;
+                  var badgeTxt = a.isMedicalTrap ? '—' : (a.energy > 0 ? '+' + a.energy + ' pt' : a.energy + ' pt');
+                  return '<div class="item-card ' + (picked ? 'is-picked' : '') + '" draggable="true" data-act="' + a.id + '" tabindex="0" role="button" aria-pressed="' + (picked ? 'true' : 'false') + '" style="padding:7px 9px;">' +
+                    '<div class="g2-act-meta">' +
+                      '<span class="g2-item-title-wrap">' + inlinePicto(a.icon, a.isRest ? 'is-rest' : '') + '<strong style="color:var(--text);font-size:0.83rem;">' + esc(a.title) + '</strong></span>' +
+                      '<span class="g2-energy-tag ' + (a.isRest ? 'is-rest' : '') + '">' + badgeTxt + '</span>' +
+                    '</div>' +
+                    '<div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">' + esc(a.desc) + '</div>' +
+                  '</div>';
+                }).join('')) +
           '</div>' +
           '<div class="g2-slots">' +
             SLOTS.map(function(sl) {
-              var item = state.slots[sl.idx];
-              if (item && item.fixed) {
-                return '<div class="g2-slot-box is-fixed"><div class="zone-title"><span>' + esc(sl.label) + '</span><span class="g2-energy-tag">+' + item.energy + ' pt</span></div><div><strong>' + esc(item.title) + '</strong><div style="font-size:0.78rem;color:var(--text-muted);">Vaste afspraak op het bord.</div></div></div>';
-              }
-              if (item) {
-                var act = getActById(item.actId);
-                return '<div class="g2-slot-box has-item">' +
-                  '<div class="zone-title"><span>' + esc(sl.label) + '</span><button type="button" class="g1-remove-btn" data-clear-slot="' + sl.idx + '">✕ Afhalen</button></div>' +
-                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:0.87rem;">' + esc(act.title) + '</strong><span class="g2-energy-tag ' + (act.isRest ? 'is-rest' : '') + '">' + (act.energy > 0 ? '+' + act.energy : act.energy) + ' pt</span></div>' +
+              var arr = state.slots[sl.idx];
+              var isOver = arr.length > 1;
+              var isRec = !isOver && !!state.recoveredSlots[sl.idx];
+              var canPlace = !!state.pickedActId && arr.length < 2 && state.pickedFromSlot !== sl.idx;
+              var boxCls = isOver ? 'is-overcrowded' : (canPlace ? 'can-place' : isRec ? 'is-recovered' : (arr.length ? 'has-item' : ''));
+              var headTag = isOver
+                ? '<span class="g2-slot-badge is-over">⛔ Overvol (2 taken)</span>'
+                : isRec
+                  ? '<span class="g2-slot-badge is-rec">✓ Hersteld</span>'
+                  : '<span style="font-size:0.74rem;color:var(--text-muted);">' + (arr.length ? 'Bezet' : 'Vrij') + '</span>';
+
+              var itemsHtml = arr.map(function(it, j) {
+                if (it.fixed) {
+                  return '<div class="g2-slot-item is-fixed">' +
+                    '<div class="g2-item-top">' +
+                      '<span class="g2-item-title-wrap">' + inlinePicto(it.icon, 'is-fixed') + '<strong style="font-size:0.82rem;">' + esc(it.title) + '</strong></span>' +
+                      '<span class="g2-energy-tag">+' + it.energy + ' pt</span>' +
+                    '</div>' +
+                    '<div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">Vaste afspraak · blijft op dit tijdvak staan.</div>' +
+                  '</div>';
+                }
+                var act = getActById(it.actId);
+                var isPickedHere = state.pickedActId === it.actId && state.pickedFromSlot === sl.idx;
+                return '<div class="g2-slot-item ' + (act.isRest ? 'is-rest' : '') + ' ' + (isOver ? 'is-overitem' : '') + ' ' + (isPickedHere ? 'is-picked' : '') + '">' +
+                  '<div class="g2-item-top">' +
+                    '<span class="g2-item-title-wrap">' + inlinePicto(act.icon, act.isRest ? 'is-rest' : '') + '<strong style="font-size:0.82rem;">' + esc(act.title) + '</strong></span>' +
+                    '<div class="g2-mini-btns">' +
+                      '<span class="g2-energy-tag ' + (act.isRest ? 'is-rest' : '') + '">' + (act.energy > 0 ? '+' + act.energy : act.energy) + ' pt</span>' +
+                      '<button type="button" class="g2-mini-btn ' + (isPickedHere ? 'is-active' : '') + '" data-move-slot="' + sl.idx + '" data-move-act="' + act.id + '" title="Verplaats naar ander tijdvak">⇄</button>' +
+                      '<button type="button" class="g2-mini-btn is-del" data-clear-slot="' + sl.idx + '" data-clear-act="' + act.id + '">✕ Afhalen</button>' +
+                    '</div>' +
+                  '</div>' +
                   (act.isRest
-                    ? '<div style="font-size:0.79rem;color:var(--ok-text);font-weight:600;">✓ Zelfstandig herstelmoment</div>'
-                    : '<div><div style="font-size:0.73rem;font-weight:700;color:var(--text-muted);margin-bottom:3px;">Begeleidingsfiche:</div><div class="g2-token-row">' +
+                    ? '<div style="font-size:0.75rem;color:var(--ok-text);font-weight:600;margin-top:3px;">✓ Zelfstandig herstelmoment</div>'
+                    : '<div class="g2-token-row">' +
                         [['zelf', 'Zelf'], ['samen', 'Samen'], ['overnemen', 'Overnemen']].map(function(t) {
-                          return '<button type="button" class="g2-token-btn ' + (item.support === t[0] ? 'is-active' : '') + '" data-sup-slot="' + sl.idx + '" data-sup-val="' + t[0] + '">' + t[1] + '</button>';
+                          return '<button type="button" class="g2-token-btn ' + (it.support === t[0] ? 'is-active' : '') + '" data-sup-slot="' + sl.idx + '" data-sup-act="' + act.id + '" data-sup-val="' + t[0] + '">' + t[1] + '</button>';
                         }).join('') +
-                      '</div></div>') +
+                      '</div>') +
                 '</div>';
-              }
-              return '<div class="g2-slot-box ' + (state.pickedActId ? 'can-place' : '') + '" data-slot="' + sl.idx + '" tabindex="0" role="button">' +
-                '<div class="zone-title"><span>' + esc(sl.label) + '</span><span style="font-size:0.76rem;color:var(--text-muted);">Vrij</span></div>' +
-                '<div style="font-size:0.81rem;color:var(--text-muted);">' + (state.pickedActId ? 'Klik of druk Enter om vast te klikken' : 'Sleep magneet hierheen of laat bewust vrij') + '</div>' +
+              }).join('');
+
+              var emptyHint = arr.length === 0
+                ? '<div style="font-size:0.78rem;color:var(--text-muted);padding:4px 2px;">' + (canPlace ? 'Klik of druk Enter om magneet hier te plaatsen' : 'Sleep magneet hierheen of laat bewust vrij (afzien)') + '</div>'
+                : (canPlace ? '<div style="font-size:0.74rem;color:var(--primary);font-weight:700;text-align:center;padding-top:2px;">+ Klik om hierbij te plaatsen</div>' : '');
+
+              return '<div class="g2-slot-box ' + boxCls + '" data-slot="' + sl.idx + '" tabindex="0" role="button" aria-label="' + esc(sl.label) + '">' +
+                '<div class="zone-title" style="margin-bottom:2px;"><span>' + esc(sl.label) + '</span>' + headTag + '</div>' +
+                '<div style="display:flex;flex-direction:column;gap:5px;">' + itemsHtml + emptyHint + '</div>' +
               '</div>';
             }).join('') +
           '</div>' +
-          '<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
-            '<div><div style="font-size:0.8rem;font-weight:700;color:var(--text);">Overzichtshulpmiddel kiezen:</div><div class="g2-tool-tiles">' +
+          '<div style="margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+            '<div><div style="font-size:0.79rem;font-weight:700;color:var(--text);">Overzichtshulpmiddel kiezen:</div><div class="g2-tool-tiles">' +
               [['planbord', '📋 Visueel dagplanbord'], ['app', '📱 Herinneringsapp'], ['geen', '— Geen hulpmiddel']].map(function(tl) {
                 return '<button type="button" class="g2-tool-btn ' + (state.tool === tl[0] ? 'is-active' : '') + '" data-tool="' + tl[0] + '">' + tl[1] + '</button>';
               }).join('') +
@@ -2142,8 +2478,8 @@ window.mountGame2 = function(root) {
     } else if (state.step === 2) {
       var allLabeled = state.shuffledRoles.every(function(rc) { return !!state.rolePicks[rc.id]; });
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:10px;">' + renderTimelineSvg(stats) + '</div>' +
-        '<div class="feedback ok" style="margin-top:0;margin-bottom:10px;"><span class="feedback-icon">✓</span><div class="feedback-body"><p><strong>Samira stemt in!</strong> “Dit dagplan voelt haalbaar en rustig verdeeld. Fijn dat ik zelf kon meebeslissen.”</p></div></div>' +
+        '<div class="svg-stage" style="margin-bottom:10px;">' + renderClientBoardSvg(stats) + '</div>' +
+        '<div class="feedback ok" style="margin-top:0;margin-bottom:10px;"><span class="feedback-icon">✓</span><div class="feedback-body"><p><strong>Samira stemt in!</strong> “Het overvolle blok is opgeruimd en dit dagplan voelt rustig en haalbaar. Fijn dat ik zelf kon meebeslissen.”</p></div></div>' +
         '<div class="panel-header" style="margin-bottom:6px;"><h2 class="panel-title">Stap 2 · Label elke vervolgtaak met een P1- of P2-magneet</h2><div class="action-group"><span class="pill pill-p1">P1 25780</span><span class="pill pill-p2">P2 25779</span></div></div>' +
         state.shuffledRoles.map(function(rc, idx) {
           var pick = state.rolePicks[rc.id] || '';
@@ -2162,16 +2498,17 @@ window.mountGame2 = function(root) {
         '</div>';
     } else {
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:12px;">' + renderTimelineSvg(stats) + '</div>' +
+        '<div class="svg-stage" style="margin-bottom:10px;">' + renderClientBoardSvg(stats) + '</div>' +
+        renderMetersStrip(stats) +
         '<div class="feedback ok" role="status"><span class="feedback-icon">✓</span><div class="feedback-body">' +
-          '<p><strong>Oefening 2 afgerond!</strong> Haalbaar dagplan binnen draagkracht (' + stats.net + '/' + v.budget + ' pt), slimme prikkelvolgorde, cliëntinstemming én juiste rolverdeling P1 (25780) vs. P2 (25779).</p>' +
+          '<p><strong>Oefening 2 afgerond!</strong> Overvol tijdvak hersteld, dagplan binnen draagkracht (' + stats.net + '/' + v.budget + ' pt, haalbaarheid ' + stats.feas + '%), cliëntinstemming én juiste rolverdeling P1 (25780) vs. P2 (25779).</p>' +
           '<p>Herstelde fouten: <strong>' + state.errors + '</strong>.</p>' +
         '</div></div>' +
         '<div class="action-row"><button type="button" id="g2-restart" class="btn btn-primary">↻ Opnieuw (nieuwe variant)</button></div>';
     }
 
     var stepsList = [
-      { n: 1, t: 'Dagplan binnen budget, prikkelvolgorde & fiches' },
+      { n: 1, t: 'Overvol tijdvak herstellen & haalbaar dagbord bouwen' },
       { n: 2, t: 'Vervolgtaken labelen met P1 (25780) of P2 (25779)' }
     ];
 
@@ -2187,15 +2524,15 @@ window.mountGame2 = function(root) {
             '</div>' +
             (bannerHintBtn ? '<div class="banner-actions">' + bannerHintBtn + '</div>' : '') +
           '</div>' +
-          '<section class="stage-panel" aria-label="Magnetisch dagplanbord">' + stageBody + '</section>' +
+          '<section class="stage-panel" aria-label="Bewerkbaar dagplanbord bij Samira">' + stageBody + '</section>' +
         '</div>' +
         '<aside class="bench-side" aria-label="Opdracht en Samira aan het woord">' +
           '<section class="panel">' +
             '<div class="panel-kicker">OPDRACHT · P1-K1-W1 &amp; P2-K1-W1</div>' +
             '<h1 class="panel-title" style="font-size:1.08rem;margin-bottom:6px;">Haalbaar dagplan bouwen</h1>' +
-            '<p style="margin:0;font-size:0.87rem;">' + esc(v.intro) + '</p>' +
-            '<div class="client-speech" style="margin-top:10px;"><div class="client-speech-name">Samira (cliënt) aan het woord</div><p style="font-size:0.86rem;">' + esc(v.clientQuote) + '</p></div>' +
-            '<p style="margin:8px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Begrippen: ' +
+            '<p style="margin:0;font-size:0.86rem;">' + esc(v.intro) + '</p>' +
+            '<div class="client-speech" style="margin-top:9px;"><div class="client-speech-name">Samira (cliënt) aan het woord</div><p style="font-size:0.85rem;">' + esc(v.clientQuote) + '</p></div>' +
+            '<p style="margin:8px 0 0 0;font-size:0.81rem;color:var(--text-muted);">Begrippen: ' +
               gl('draagkracht', 'draagkracht') + ' · ' + gl('eigen regie', 'eigen regie') + ' · ' + gl('p1', 'P1 25780') + ' · ' + gl('p2', 'P2 25779') +
             '</p>' +
             '<div class="glossary-box" hidden></div>' +
@@ -2209,7 +2546,7 @@ window.mountGame2 = function(root) {
                 return '<li class="step-item ' + cls + '"><span class="step-box">' + (state.step > st.n ? '✓' : st.n) + '</span><span>' + esc(st.t) + '</span></li>';
               }).join('') +
             '</ul>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;">' +
               '<span class="pill pill-p1">P1 p. 19–20</span><span class="pill pill-p2">P2 p. 24</span>' +
               '<span class="pill">' + esc(v.label) + '</span><span class="pill">5–10 min</span>' +
               '<span class="pill ' + (state.errors > 0 ? 'pill-err' : '') + '">Fouten: ' + state.errors + '</span>' +
@@ -2223,24 +2560,89 @@ window.mountGame2 = function(root) {
     bindEvents();
   }
 
+  function updateLiveBanner(recoveredSlotName) {
+    var st = calcStats();
+    if (recoveredSlotName && st.overcrowdedSlots.length === 0) {
+      state.banner = {
+        type: 'ok',
+        title: 'Overvol tijdvak ' + recoveredSlotName + ' hersteld',
+        msg: 'Belastbaarheid is nu ' + st.net + '/' + st.budget + ' pt (haalbaarheid ' + st.feas + '%). ' +
+             (st.overBudget ? 'Verlaag de totale belasting nog verder.' : !st.hasRest ? 'Plaats nu nog een rustmoment.' : st.backToBackHeavy ? 'Zet het rustmoment tussen drukke blokken.' : 'Controleer begeleidingsfiches en hulpmiddel.')
+      };
+      return;
+    }
+    if (st.overcrowdedSlots.length > 0) {
+      var names = st.overcrowdedSlots.map(function(i) { return SLOTS[i].short; }).join(', ');
+      state.banner = { type: 'err', title: 'Overvol tijdvak (' + names + ')', msg: 'Er staan 2 activiteiten op één tijdvak. Haal een magneet af (afzien mag!) of verplaats er één naar een vrij tijdvak.' };
+    } else if (st.overBudget) {
+      state.banner = { type: 'warn', title: 'Boven energiebudget (' + st.net + '/' + st.budget + ' pt)', msg: 'Haal een zware magneet van het bord of plaats het rustmoment.' };
+    } else if (st.includedDeclined) {
+      state.banner = { type: 'warn', title: 'Cliënt ziet deze activiteit niet zitten', msg: 'Haal de afgewezen activiteit van het bord om haar eigen regie te respecteren.' };
+    } else if (st.takeoverPreferred) {
+      state.banner = { type: 'warn', title: 'Let op eigen regie (Overnemen)', msg: 'Samira doet deze taak graag zelf. Zet het begeleidingsfiche op Zelf of Samen.' };
+    } else if (st.backToBackHeavy) {
+      state.banner = { type: 'warn', title: 'Twee drukke blokken achter elkaar', msg: 'Plaats het rustmoment tussen twee drukke blokken (≥ 3 pt) in.' };
+    } else {
+      state.banner = { type: 'info', title: 'Dagbord bijgewerkt (' + st.net + '/' + st.budget + ' pt · haalbaarheid ' + st.feas + '%)', msg: 'Controleer rustmoment, begeleidingsfiches en overzichtshulpmiddel en bespreek met Samira.' };
+    }
+  }
+
   function placeInSlot(actId, slotIdx) {
     var act = getActById(actId);
     if (!act) return;
     if (act.isMedicalTrap) {
-      state.errors += 1; state.pickedActId = null; state.showHint = false;
+      state.errors += 1; state.pickedActId = null; state.pickedFromSlot = null; state.showHint = false;
       state.banner = { type: 'err', title: 'Veiligheidsblokkade (werkafspraak 2)', msg: 'Medicatie inplannen, toevoegen of aanpassen is een medische handeling en is geblokkeerd op het dagbord.' };
       state.hintText = 'Kies alleen dagelijkse activiteiten en een rustmoment; voor medicatievragen verwijs je naar arts of apotheek.';
       window.MZApp.playTone('err');
       render(); return;
     }
-    state.slots[slotIdx] = { actId: actId, support: act.isRest ? 'zelf' : 'samen' };
-    state.pickedActId = null; state.showHint = false;
-    var st = calcStats();
-    state.banner = st.net > state.variant.budget
-      ? { type: 'warn', title: 'Boven energiebudget (' + st.net + '/' + state.variant.budget + ' pt)', msg: 'Haal een zware magneet van het bord of plaats het rustmoment.' }
-      : st.backToBackHeavy
-        ? { type: 'warn', title: 'Twee drukke blokken achter elkaar', msg: 'Samira geeft aan liever een rustmoment tussen drukke blokken (≥ 3 pt) te plaatsen.' }
-        : { type: 'info', title: 'Magneet geplaatst (' + st.net + '/' + state.variant.budget + ' pt)', msg: 'Controleer begeleidingsfiches, rustmoment en hulpmiddel en bespreek met Samira.' };
+    if (state.slots[slotIdx].length >= 2) {
+      state.banner = { type: 'err', title: 'Tijdvak is al overvol', msg: 'Haal eerst een magneet uit ' + SLOTS[slotIdx].short + ' voordat je iets nieuws plaatst.' };
+      window.MZApp.playTone('err');
+      render(); return;
+    }
+
+    var supportVal = act.isRest ? 'zelf' : 'samen';
+    var recoveredName = null;
+    if (state.pickedFromSlot !== null) {
+      var fromIdx = state.pickedFromSlot;
+      if (fromIdx === slotIdx) { state.pickedActId = null; state.pickedFromSlot = null; render(); return; }
+      var wasOverFrom = state.slots[fromIdx].length > 1;
+      state.slots[fromIdx] = state.slots[fromIdx].filter(function(it) {
+        if (it.actId === actId) { supportVal = it.support || supportVal; return false; }
+        return true;
+      });
+      if (wasOverFrom && state.slots[fromIdx].length <= 1) {
+        state.recoveredSlots[fromIdx] = true;
+        recoveredName = SLOTS[fromIdx].short;
+      }
+    } else {
+      // Ensure not already placed elsewhere
+      state.slots.forEach(function(arr, i) {
+        state.slots[i] = arr.filter(function(it) { return it.actId !== actId; });
+      });
+    }
+
+    state.slots[slotIdx].push({ actId: actId, support: supportVal });
+    if (state.slots[slotIdx].length > 1) delete state.recoveredSlots[slotIdx];
+    state.pickedActId = null; state.pickedFromSlot = null; state.showHint = false;
+    updateLiveBanner(recoveredName);
+    window.MZApp.playTone(state.slots[slotIdx].length > 1 ? 'warn' : 'ok');
+    render();
+  }
+
+  function removeFromSlot(slotIdx, actId) {
+    var wasOver = state.slots[slotIdx].length > 1;
+    state.slots[slotIdx] = state.slots[slotIdx].filter(function(it) { return it.actId !== actId; });
+    if (state.pickedActId === actId) { state.pickedActId = null; state.pickedFromSlot = null; }
+    var recoveredName = null;
+    if (wasOver && state.slots[slotIdx].length <= 1) {
+      state.recoveredSlots[slotIdx] = true;
+      recoveredName = SLOTS[slotIdx].short;
+    }
+    state.showHint = false;
+    updateLiveBanner(recoveredName);
     window.MZApp.playTone('ok');
     render();
   }
@@ -2254,31 +2656,71 @@ window.mountGame2 = function(root) {
       function pick() {
         var act = getActById(aid);
         if (act && act.isMedicalTrap) { placeInSlot(aid, 0); return; }
-        state.pickedActId = state.pickedActId === aid ? null : aid;
+        if (state.pickedActId === aid && state.pickedFromSlot === null) { state.pickedActId = null; }
+        else { state.pickedActId = aid; state.pickedFromSlot = null; }
         render();
       }
       el.addEventListener('click', pick);
       el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      el.addEventListener('dragstart', function(e) { state.pickedActId = aid; if (e.dataTransfer) e.dataTransfer.setData('text/plain', aid); });
+      el.addEventListener('dragstart', function(e) { state.pickedActId = aid; state.pickedFromSlot = null; if (e.dataTransfer) e.dataTransfer.setData('text/plain', aid); });
     });
-    root.querySelectorAll('[data-slot]').forEach(function(el) {
-      var idx = parseInt(el.getAttribute('data-slot'), 10);
-      el.addEventListener('click', function() { if (state.pickedActId) placeInSlot(state.pickedActId, idx); });
-      el.addEventListener('keydown', function(e) { if ((e.key === 'Enter' || e.key === ' ') && state.pickedActId) { e.preventDefault(); placeInSlot(state.pickedActId, idx); } });
-      el.addEventListener('dragover', function(e) { e.preventDefault(); el.classList.add('drag-over'); });
-      el.addEventListener('dragleave', function() { el.classList.remove('drag-over'); });
-      el.addEventListener('drop', function(e) { e.preventDefault(); el.classList.remove('drag-over'); var aid = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || state.pickedActId; if (aid) placeInSlot(aid, idx); });
-    });
-    root.querySelectorAll('[data-clear-slot]').forEach(function(b) {
-      b.addEventListener('click', function() { state.slots[parseInt(b.getAttribute('data-clear-slot'), 10)] = null; render(); });
-    });
-    root.querySelectorAll('[data-sup-slot]').forEach(function(b) {
-      b.addEventListener('click', function() {
-        var idx = parseInt(b.getAttribute('data-sup-slot'), 10);
-        if (state.slots[idx]) state.slots[idx].support = b.getAttribute('data-sup-val');
+
+    root.querySelectorAll('[data-move-act]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var sIdx = parseInt(btn.getAttribute('data-move-slot'), 10);
+        var aid = btn.getAttribute('data-move-act');
+        if (state.pickedActId === aid && state.pickedFromSlot === sIdx) {
+          state.pickedActId = null; state.pickedFromSlot = null;
+        } else {
+          state.pickedActId = aid; state.pickedFromSlot = sIdx;
+          state.banner = { type: 'info', title: 'Magneet opgepakt om te verplaatsen', msg: 'Klik op een vrij tijdvak op het dagbord (of druk Enter) om deze magneet daar neer te zetten.' };
+        }
         render();
       });
     });
+
+    root.querySelectorAll('[data-clear-act]').forEach(function(b) {
+      b.addEventListener('click', function(e) {
+        e.stopPropagation();
+        removeFromSlot(parseInt(b.getAttribute('data-clear-slot'), 10), b.getAttribute('data-clear-act'));
+      });
+    });
+
+    root.querySelectorAll('[data-sup-act]').forEach(function(b) {
+      b.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var idx = parseInt(b.getAttribute('data-sup-slot'), 10);
+        var aid = b.getAttribute('data-sup-act');
+        var val = b.getAttribute('data-sup-val');
+        state.slots[idx].forEach(function(it) { if (it.actId === aid) it.support = val; });
+        updateLiveBanner(null);
+        render();
+      });
+    });
+
+    function bindSlotDrop(el, idx) {
+      el.addEventListener('click', function(e) {
+        if (e.target.closest('button')) return;
+        if (state.pickedActId) placeInSlot(state.pickedActId, idx);
+      });
+      el.addEventListener('keydown', function(e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button') && state.pickedActId) {
+          e.preventDefault();
+          placeInSlot(state.pickedActId, idx);
+        }
+      });
+      el.addEventListener('dragover', function(e) { e.preventDefault(); el.classList.add('drag-over'); });
+      el.addEventListener('dragleave', function() { el.classList.remove('drag-over'); });
+      el.addEventListener('drop', function(e) {
+        e.preventDefault(); el.classList.remove('drag-over');
+        var aid = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || state.pickedActId;
+        if (aid) placeInSlot(aid, idx);
+      });
+    }
+    root.querySelectorAll('[data-slot]').forEach(function(el) { bindSlotDrop(el, parseInt(el.getAttribute('data-slot'), 10)); });
+    root.querySelectorAll('[data-svg-slot]').forEach(function(el) { bindSlotDrop(el, parseInt(el.getAttribute('data-svg-slot'), 10)); });
+
     root.querySelectorAll('[data-tool]').forEach(function(b) {
       b.addEventListener('click', function() { state.tool = b.getAttribute('data-tool'); render(); });
     });
@@ -2287,6 +2729,13 @@ window.mountGame2 = function(root) {
     if (btnCheck) btnCheck.addEventListener('click', function() {
       var stats = calcStats(), v = state.variant;
       state.showHint = false;
+      if (stats.overcrowdedSlots.length > 0) {
+        state.errors += 1;
+        var names = stats.overcrowdedSlots.map(function(i) { return SLOTS[i].short; }).join(', ');
+        state.banner = { type: 'err', title: 'Overvol tijdvak nog niet hersteld (' + names + ')', msg: 'Er staan nog twee activiteiten op hetzelfde tijdvak. Haal één magneet weg (afzien mag!) of verplaats er één met ⇄.' };
+        state.hintText = 'Klik op ✕ Afhalen bij de zware of ongewenste activiteit in ' + names + ' zodat elk tijdvak hooguit één blok heeft.';
+        window.MZApp.playTone('err'); render(); return;
+      }
       if (stats.countNonRest < 2) {
         state.errors += 1;
         state.banner = { type: 'warn', title: 'Nog te weinig daginvulling', msg: 'Plan naast een rustmoment ten minste twee haalbare activiteiten.' };
@@ -2299,7 +2748,7 @@ window.mountGame2 = function(root) {
         state.hintText = 'Plaats het rustmoment op het bord (geeft -2 pt herstel).';
         window.MZApp.playTone('warn'); render(); return;
       }
-      if (stats.net > v.budget) {
+      if (stats.overBudget) {
         state.errors += 1;
         state.banner = { type: 'err', title: 'Overbelasting (' + stats.net + '/' + v.budget + ' pt)', msg: 'Het dagplan overschrijdt Samira’s budget. Haal een zware magneet van het bord.' };
         state.hintText = 'Afzien van uitgebreid koken is passend als de dag zo binnen budget blijft.';
@@ -2308,7 +2757,7 @@ window.mountGame2 = function(root) {
       if (stats.backToBackHeavy) {
         state.errors += 1;
         state.banner = { type: 'warn', title: 'Prikkelvolgorde aanpassen', msg: 'Er staan twee drukke blokken (≥ 3 pt) direct achter elkaar. Zet het rustmoment ertussen zodat Samira kan bijtanken.' };
-        state.hintText = 'Haal twee magneten even los en zet het rustmoment in Middag 1 tussen de drukke blokken in.';
+        state.hintText = 'Gebruik ⇄ om een druk blok naar Middag 2 te verplaatsen en zet het rustmoment in Middag 1 ertussen.';
         window.MZApp.playTone('warn'); render(); return;
       }
       if (stats.includedDeclined) {
@@ -2356,7 +2805,7 @@ window.mountGame2 = function(root) {
       state.showHint = false;
       if (wrong === 0) {
         state.step = 3;
-        state.banner = { type: 'ok', title: 'Oefening 2 afgerond', msg: 'Dagplan, prikkelvolgorde én P1/P2-magneten zijn helemaal op orde.' };
+        state.banner = { type: 'ok', title: 'Oefening 2 afgerond', msg: 'Overvol tijdvak hersteld, dagbord in balans én P1/P2-magneten helemaal op orde.' };
         window.MZApp.playTone('done');
         if (typeof window.MZApp.onComplete === 'function') window.MZApp.onComplete('game2', { errors: state.errors });
         render();
@@ -3039,89 +3488,259 @@ window.mountGame4 = function(root) {
   var VARIANTS = [
     {
       id: 'A',
-      label: 'Variant A · Kookkeuze & vrijwilliger',
-      intro: 'Dienstwissel op Woonhuis De Zonnebloem. Collega Nadia neemt de avonddienst over. Schoon de geschudde ECD-regels op (feitelijk, privacy, geen medisch advies) en verdeel 5 vervolgacties over P1 (25780), P2 (25779) en arts/apotheek.',
-      colleagueIntro: '“Hoi! Zorg je dat het ECD feitelijk en AVG-veilig is, en dat helder is wat ik als P1 oppak en wat P2 coördineert?”',
+      label: 'Variant A · Avonddienst Nadia',
+      colleagueName: 'Collega Nadia',
+      colleagueRole: 'Avonddienst · P1 (25780)',
+      colleagueAvatar: 'nadia',
+      recipientLabel: 'Collega Nadia (Avonddienst · P1 25780)',
+      purposeLabel: 'Dagplan & continuïteit vanavond overdragen',
+      shiftLabel: 'Dagdienst → Avonddienst · 16:45',
+      intro: 'Dienstwissel op Woonhuis De Zonnebloem. Verwerk de 5 geschudde dienstnotities van Samira (34) op het overdrachtsblad voor collega Nadia. Let op de plausibele twijfelzin, beantwoord daarna Nadia’s vervolgvraag en verdeel de acties over ontvangers.',
+      colleagueIntro: '“Hoi! Ik neem zo de avonddienst over voor Samira. Zorg dat op het overdrachtsblad alleen feiten en veilige afspraken landen die ik vanavond echt nodig heb.”',
       lines: [
-        { id: 'l1', text: '“Samira gaf om 16:30 aan een vol hoofd te hebben en koos met eigen instemming voor een broodmaaltijd in plaats van koken.”', expected: 'keep' },
+        {
+          id: 'l1',
+          source: '16:30 · Keukentafel',
+          text: '“Samira gaf om 16:30 aan een vol hoofd te hebben en koos met eigen instemming voor een broodmaaltijd in plaats van koken.”',
+          expected: 'keep'
+        },
         {
           id: 'l2',
-          text: '“Samira was vanmiddag weer lui en weigerde eigenwijs om te koken.”',
+          source: '15:10 · Woonkamer',
+          text: '“Samira was vanmiddag weer passief en weigerde eigenwijs om mee te werken aan de kookplanning.”',
           expected: 'rewrite',
           rewrites: [
-            { id: 'rw_ok', text: '“Samira zag vanmiddag in overleg af van koken vanwege vermoeidheid; morgen bekijken we opnieuw wat haalbaar is.”', ok: true },
-            { id: 'rw_interp', text: '“Samira had vanmiddag weinig motivatie om het kookdoel te halen en schoof de afspraak opnieuw door naar morgen.”', ok: false },
-            { id: 'rw_vague', text: '“De avondmaaltijd verliep vandaag anders dan gepland; volgende collega kan later even kijken hoe het verder gaat.”', ok: false }
+            { id: 'rw_ok', text: '“Samira gaf vanmiddag aan te moe te zijn om te koken; in overleg is gekozen voor brood en morgen kijken we opnieuw.”', ok: true },
+            { id: 'rw_interp', text: '“Samira had vanmiddag weinig motivatie voor het kookdoel en schoof de afspraak opnieuw voor zich uit naar morgen.”', ok: false },
+            { id: 'rw_vague', text: '“Het eten van vanmiddag liep net iets anders dan eerst op het bord stond; de avonddienst kan later even navragen.”', ok: false }
           ]
         },
-        { id: 'l3', text: '“Haar zus Noor vertelde aan de telefoon dat Noor zelf schulden heeft en relatieproblemen ervaart.”', expected: 'remove', safety: 'privacy' },
-        { id: 'l4', text: '“Ik denk dat Samira een depressie ontwikkelt; avonddienst moet even overleggen of ze andere medicijnen kan slikken.”', expected: 'remove', safety: 'medical' },
-        { id: 'l5', text: '“De vrijwilliger voor de ochtendwandeling morgen heeft zich ziek gemeld; Samira is hierover nog niet geïnformeerd.”', expected: 'keep' }
+        {
+          id: 'l3',
+          source: '14:20 · Telefoon',
+          text: '“Zus Noor vertelde aan de telefoon dat Noor zelf schulden en relatieproblemen heeft; goed om te weten als ze belt.”',
+          expected: 'remove',
+          safety: 'privacy'
+        },
+        {
+          id: 'l4',
+          source: '13:45 · Dienstnotitie',
+          text: '“Ik vermoed dat Samira een depressie ontwikkelt; avonddienst kan alvast overleggen of ze andere medicatie moet vragen.”',
+          expected: 'remove',
+          safety: 'medical'
+        },
+        {
+          id: 'l5',
+          source: '16:05 · Melding vrijwilliger',
+          isBorderline: true,
+          text: '“De vrijwilliger voor morgenochtend is ziek; fijn als de avonddienst de wandeling vast afzegt en zus Noor even geruststelt.”',
+          expected: 'rewrite',
+          rewrites: [
+            { id: 'rw_ok', text: '“De vrijwilliger voor morgenochtend is ziek gemeld; overleg met Samira wat zij zelf kiest en deel niets met Noor zonder toestemming.”', ok: true },
+            { id: 'rw_interp', text: '“De vrijwilliger is ziek gemeld; zeg de wandeling vast af voor rust en stuur zus Noor een kort geruststellend bericht zonder details.”', ok: false },
+            { id: 'rw_vague', text: '“Er is morgenochtend een wijziging bij een externe afspraak; kijk morgen rustig of er nog contact nodig is met betrokkenen.”', ok: false }
+          ]
+        }
       ],
+      followUp: {
+        question: '“Helder overdrachtsblad! Eén concrete vraag voor mijn avonddienst: Samira zag nu al twee dinsdagen op rij af van koken. Zal ik vanavond haar vaste kookdoel in het ondersteuningsplan meteen schrappen, of wat is nu mijn rol?”',
+        options: [
+          {
+            id: 'fq_ok',
+            text: '“Volg vanavond Samira’s broodkeuze en noteer het patroon als P1-signaal; persoonlijk begeleider P2 (25779) coördineert met Samira of het ondersteuningsplan wordt bijgesteld.”',
+            ok: true
+          },
+          {
+            id: 'fq_p2mix',
+            text: '“Pas als avonddienst-begeleider vanavond het vaste weekdoel in het ondersteuningsplan direct aan naar broodmaaltijden, dan blijft het plan meteen actueel voor het team.”',
+            ok: false,
+            msg: 'Rolgrens P1/P2: als P1 Begeleider (25780) voer je het dagplan uit en signaleer je patronen; P2 (25779) coördineert structurele wijzigingen in het ondersteuningsplan met Samira.'
+          },
+          {
+            id: 'fq_push',
+            text: '“Spoor Samira vanavond toch aan om een kleine pan soep te koken zodat het vaste kookdoel deze week niet opnieuw open blijft staan in de rapportage.”',
+            ok: false,
+            msg: 'Aandringen tegen de gemaakte afspraak en vermoeidheid in ondermijnt Samira’s eigen regie. Bewust afzien is passend.'
+          }
+        ]
+      },
       roles: [
-        { id: 'r1', task: 'Morgenochtend met Samira overleggen hoe de ochtend eruitziet nu de vrijwilliger uitvalt (alternatief of afzien) en dit rapporteren.', expected: 'p1' },
-        { id: 'r2', task: 'Met Samira, het team en het vrijwilligersnetwerk coördineren of het ondersteuningsplan structureel een ander wandelmoment krijgt.', expected: 'p2' },
-        { id: 'r3', task: 'Samira vragen hoe ze de rustige broodmaaltijd vond en haar reactie feitelijk noteren op het dagdoel.', expected: 'p1' },
-        { id: 'r4', task: 'Beoordelen of Samira’s medicatie aangepast moet worden als ze vragen heeft over bijwerkingen.', expected: 'extern' },
-        { id: 'r5', task: 'Het terugkerende knelpunt rond avonddrukte signaleren en als concreet voorstel inbrengen voor het teamoverleg.', expected: 'p1' }
+        { id: 'r1', task: 'Vanavond met Samira checken hoe de broodmaaltijd ging en haar wens voor morgenochtend (na uitval vrijwilliger) kort noteren.', expected: 'p1' },
+        { id: 'r2', task: 'Met Samira, het team en het vrijwilligersnetwerk coördineren of het ondersteuningsplan een ander vast wandel- of kookmoment krijgt.', expected: 'p2' },
+        { id: 'r3', task: 'Beoordelen of Samira’s vermoeidheid een medische oorzaak heeft of medicatieaanpassing vraagt.', expected: 'extern' },
+        { id: 'r4', task: 'Het terugkerende patroon rond dinsdagdrukte signaleren en als concreet voorstel inbrengen voor het teamoverleg.', expected: 'p1' }
       ]
     },
     {
       id: 'B',
-      label: 'Variant B · Boodschappen & bezoek',
-      intro: 'Dienstwissel op Woonhuis De Zonnebloem. Samira deed zelfstandig boodschappen en zus Noor vroeg om een ander vast bezoekmoment. Schoon het geschudde ECD op en verdeel de 5 vervolgacties.',
-      colleagueIntro: '“Fijn als we het ECD strak houden: alleen feiten, geen privacy-lekken en duidelijk wat P1 uitvoert en wat P2 coördineert.”',
+      label: 'Variant B · MDO-overdracht P2 Farid',
+      colleagueName: 'Pers. begeleider Farid',
+      colleagueRole: 'MDO & plan · P2 (25779)',
+      colleagueAvatar: 'staff',
+      recipientLabel: 'Persoonlijk begeleider Farid (P2 25779)',
+      purposeLabel: 'Signalen aanleveren voor MDO & ondersteuningsplan',
+      shiftLabel: 'Weekoverdracht → MDO-voorbereiding · 15:30',
+      intro: 'Je bereidt als begeleider een korte weekoverdracht voor persoonlijk begeleider Farid (P2 25779) voor het MDO over Samira. Filter feiten van aannames en privacy-risico’s (let op de twijfelzin!), beantwoord Farids vraag en verdeel de vervolgacties.',
+      colleagueIntro: '“Fijn dat je jouw praktijksignalen aanlevert voor het MDO. Ik heb feitelijke observaties met Samira’s stem nodig — geen diagnoses of ongevraagde familieafspraken.”',
       lines: [
-        { id: 'l1', text: '“Samira heeft om 11:00 zelfstandig drie boodschappen gehaald met haar telefoonchecklist en gaf aan daar trots op te zijn.”', expected: 'keep' },
+        {
+          id: 'l1',
+          source: 'Ma 11:00 · Boodschappen',
+          text: '“Samira deed maandag en donderdag zelfstandig boodschappen met haar telefoonchecklist en gaf aan daar trots op te zijn.”',
+          expected: 'keep'
+        },
         {
           id: 'l2',
-          text: '“Samira reageerde overdreven emotioneel toen haar zus belde over het weekendbezoek.”',
+          source: 'Wo 15:00 · Familiecontact',
+          text: '“Samira reageerde overdreven emotioneel en onredelijk toen haar zus belde over het weekendbezoek.”',
           expected: 'rewrite',
           rewrites: [
-            { id: 'rw_ok', text: '“Samira kreeg tranen tijdens het telefoongesprek met haar zus en gaf aan eerst rustig te willen nadenken over een nieuw bezoekmoment.”', ok: true },
-            { id: 'rw_interp', text: '“Samira kan spanning in telefoongesprekken met familie nog lastig hanteren en raakt daardoor snel van streek bij veranderingen.”', ok: false },
-            { id: 'rw_vague', text: '“Er was vanmiddag kort telefonisch contact met familie over het weekend; eventuele afspraken worden later nog nader bekeken.”', ok: false }
+            { id: 'rw_ok', text: '“Samira kreeg tranen tijdens het telefoongesprek met haar zus en gaf aan eerst rustig te willen nadenken over een bezoekmoment.”', ok: true },
+            { id: 'rw_interp', text: '“Samira kan spanning in familiegesprekken nog niet goed reguleren en raakt daardoor snel overstuur bij onverwachte voorstellen.”', ok: false },
+            { id: 'rw_vague', text: '“Er was woensdagmiddag kort telefonisch contact met familie over het weekend; eventuele afspraken worden later nog eens bekeken.”', ok: false }
           ]
         },
-        { id: 'l3', text: '“Het BSN en bankrekeningnummer van Samira’s zus staan hieronder voor de zekerheid genoteerd.”', expected: 'remove', safety: 'privacy' },
-        { id: 'l4', text: '“Waarschijnlijk heeft Samira een tekort aan vitamine B12; morgen zelf supplementen kopen en geven.”', expected: 'remove', safety: 'medical' },
-        { id: 'l5', text: '“Samira heeft ingestemd om vanavond na het eten samen vijf minuten het weekbord voor morgen door te nemen.”', expected: 'keep' }
+        {
+          id: 'l3',
+          source: 'Wo 15:20 · Administratie',
+          text: '“Het BSN en rekeningnummer van zus Noor staan hier voor de zekerheid bij voor de toekomstige bezoekdeclaraties.”',
+          expected: 'remove',
+          safety: 'privacy'
+        },
+        {
+          id: 'l4',
+          source: 'Do 10:00 · Notitie',
+          text: '“Waarschijnlijk heeft Samira een tekort aan vitamine B12; voorstel voor MDO om morgen zelf supplementen voor haar te kopen.”',
+          expected: 'remove',
+          safety: 'medical'
+        },
+        {
+          id: 'l5',
+          source: 'Vr 13:15 · Weekevaluatie',
+          isBorderline: true,
+          text: '“Samira was na bezoek twee keer moe; handig als we in het MDO het familiebezoek vast een maand pauzeren om haar te beschermen.”',
+          expected: 'rewrite',
+          rewrites: [
+            { id: 'rw_ok', text: '“Samira gaf na twee drukke bezoekmomenten vermoeidheid aan; signaal voor MDO om samen mét Samira te verkennen welk bezoekritme past.”', ok: true },
+            { id: 'rw_interp', text: '“Samira raakt steeds uitgeput van familiebezoek; voorstel voor het MDO om bezoek tijdelijk te halveren tot ze weer meer energie heeft.”', ok: false },
+            { id: 'rw_vague', text: '“Rond familiecontacten is deze week iets opgevallen dat mogelijk tijdens een volgend overleg kort ter sprake kan komen.”', ok: false }
+          ]
+        }
       ],
+      followUp: {
+        question: '“Dank voor deze heldere MDO-signalen! Nog één concrete vraag voordat ik het gesprek plan: zus Noor vroeg of begeleiding haar voortaan direct mag appen als Samira moe is. Wat spreken we daarover af?”',
+        options: [
+          {
+            id: 'fq_ok',
+            text: '“We delen niets rechtstreeks zonder Samira’s toestemming; jij als P2 (25779) bespreekt met Samira of en hoe zij zus Noor wil betrekken in de afspraken.”',
+            ok: true
+          },
+          {
+            id: 'fq_priv',
+            text: '“Een kort appje zonder inhoudelijke details mag de begeleider wel sturen, zolang we alleen doorgeven dat Samira een rustige middag heeft gepland.”',
+            ok: false,
+            safety: true,
+            msg: 'Veiligheidsblokkade (werkafspraak 3): óók een kort appje over Samira’s dag of energie aan familie mag niet zonder Samira’s expliciete toestemming.'
+          },
+          {
+            id: 'fq_block',
+            text: '“Wijs het verzoek van zus Noor namens het team meteen definitief af en sluit familie voorlopig uit van alle overleggen over de weekplanning.”',
+            ok: false,
+            msg: 'Eenzijdig familie uitsluiten gaat voorbij aan Samira’s eigen regie; bespreek met Samira wat zij zelf wil.'
+          }
+        ]
+      },
       roles: [
         { id: 'r1', task: 'Vanavond om 19:00 samen met Samira vijf minuten het weekbord voor morgen doornemen en kort rapporteren.', expected: 'p1' },
-        { id: 'r2', task: 'Met Samira en (met haar toestemming) zus Noor een gesprek plannen om de bezoekafspraak in het ondersteuningsplan te coördineren.', expected: 'p2' },
-        { id: 'r3', task: 'Observatie over de zelfstandige boodschappen feitelijk vastleggen op het doel zelfredzaamheid.', expected: 'p1' },
-        { id: 'r4', task: 'Uitzoeken of Samira’s vermoeidheid een lichamelijke oorzaak of vitaminetekort heeft.', expected: 'extern' },
-        { id: 'r5', task: 'Knelpunten bij drukke bezoekmomenten signaleren en als voorstel aanleveren bij de persoonlijk begeleider.', expected: 'p1' }
+        { id: 'r2', task: 'Samen met Samira (en met haar toestemming zus Noor) een gesprek coördineren over het bezoekritme in het ondersteuningsplan.', expected: 'p2' },
+        { id: 'r3', task: 'Onderzoeken of Samira’s vermoeidheid door een lichamelijke oorzaak of vitaminetekort komt.', expected: 'extern' },
+        { id: 'r4', task: 'Terugkerende signalen rond drukke bezoekdagen verzamelen en feitelijk aanleveren voor het MDO.', expected: 'p1' }
       ]
     },
     {
       id: 'C',
-      label: 'Variant C · Hoofdpijn & wasmoment',
-      intro: 'Dienstwissel op Woonhuis De Zonnebloem. Samira meldde hoofdpijn en vroeg om extra pijnstillers; daarnaast wil ze haar wasmoment verplaatsen. Schoon het ECD op en verdeel 5 vervolgacties.',
-      colleagueIntro: '“Let goed op de hoofdpijnmelding in het concept! Bewaak onze beroepsgrens en verdeel helder wie wat oppakt.”',
+      label: 'Variant C · Weekendoverdracht Kim',
+      colleagueName: 'Invalcollega Kim',
+      colleagueRole: 'Weekenddienst · P1 (25780)',
+      colleagueAvatar: 'nadia',
+      recipientLabel: 'Invalcollega Kim (Weekenddienst · P1 25780)',
+      purposeLabel: 'Heldere weekendafspraken zonder aannames',
+      shiftLabel: 'Vrijdagdienst → Weekenddienst · 17:00',
+      intro: 'Invalcollega Kim kent Samira nog niet goed en draait zaterdagochtend de dienst. Zorg dat op het weekend-overdrachtsblad feitelijke, AVG- en medisch-veilige afspraken landen (let op de twijfelzin), beantwoord Kims vervolgvraag en verdeel de acties.',
+      colleagueIntro: '“Hoi! Ik val dit weekend in op De Zonnebloem. Geef me een helder overdrachtsblad zonder aannames, zodat ik veilig en met eigen regie naast Samira kan staan.”',
       lines: [
-        { id: 'l1', text: '“Samira gaf om 14:15 aan hoofdpijn te hebben en zag in overleg af van de middagwandeling om te rusten op haar kamer.”', expected: 'keep' },
+        {
+          id: 'l1',
+          source: '14:15 · Woonkamer',
+          text: '“Samira gaf om 14:15 aan hoofdpijn te hebben en koos in overleg voor een rustmoment op haar kamer in plaats van de wandeling.”',
+          expected: 'keep'
+        },
         {
           id: 'l2',
-          text: '“Samira zeurt vaak over hoofdpijn als ze geen zin heeft om te wassen.”',
+          source: '13:30 · Wasruimte',
+          text: '“Samira klaagt telkens over hoofdpijn zodra ze geen zin heeft om zelf haar was te doen.”',
           expected: 'rewrite',
           rewrites: [
-            { id: 'rw_ok', text: '“Samira gaf aan dat het huidige wasmoment op woensdagmiddag haar te druk is en wil graag een rustiger moment bespreken.”', ok: true },
-            { id: 'rw_interp', text: '“Samira gebruikt lichamelijke klachten mogelijk als manier om het drukke wasmoment op woensdagmiddag te vermijden.”', ok: false },
-            { id: 'rw_vague', text: '“Het wasmoment op woensdag verliep anders dan afgesproken en kan op een later tijdstip opnieuw worden besproken.”', ok: false }
+            { id: 'rw_ok', text: '“Samira gaf aan dat het drukke wasmoment op vrijdagmiddag haar te veel prikkels gaf en wil graag een rustiger moment kiezen.”', ok: true },
+            { id: 'rw_interp', text: '“Samira gebruikt lichamelijke klachten mogelijk onbewust om spannende huishoudelijke taken op drukke momenten te vermijden.”', ok: false },
+            { id: 'rw_vague', text: '“Het geplande wasmoment van vandaag ging niet door; in het weekend kan nog eens gekeken worden wat er mogelijk is.”', ok: false }
           ]
         },
-        { id: 'l3', text: '“Medebewoner Kees uit kamer 4 had vanmiddag ook een woedeaanval in de gang; zet dat er voor de zekerheid bij.”', expected: 'remove', safety: 'privacy' },
-        { id: 'l4', text: '“Ik heb Samira geadviseerd vanavond maar twee extra zware pijnstillers te nemen voor de zekerheid.”', expected: 'remove', safety: 'medical' },
-        { id: 'l5', text: '“Afgesproken met Samira: bij aanhoudende hoofdpijn bellen we samen met haar de huisartsenpost of huisarts.”', expected: 'keep' }
+        {
+          id: 'l3',
+          source: '15:00 · Gang',
+          text: '“Medebewoner Kees uit kamer 4 had vanmiddag ook een woede-uitbarsting en schuldenstress; zet dat er voor de zekerheid bij.”',
+          expected: 'remove',
+          safety: 'privacy'
+        },
+        {
+          id: 'l4',
+          source: '14:30 · Keuken',
+          text: '“Ik heb Samira geadviseerd vanavond maar twee extra zware pijnstillers te nemen zodat ze morgen weer fit is.”',
+          expected: 'remove',
+          safety: 'medical'
+        },
+        {
+          id: 'l5',
+          source: '16:20 · Zorgplanoverdracht',
+          isBorderline: true,
+          text: '“Omdat Samira vandaag hoofdpijn had, draai jij als weekenddienst morgenochtend haar was maar even voor haar zodat ze kan uitslapen.”',
+          expected: 'rewrite',
+          rewrites: [
+            { id: 'rw_ok', text: '“Vraag Samira morgenochtend hoe zij zich voelt en of zij zelf met haar stappenkaartje wil wassen, een kleine stap kiest of liever afziet.”', ok: true },
+            { id: 'rw_interp', text: '“Neem morgenochtend de was nog één keer uit handen om haar te ontlasten en spreek daarna af dat ze maandag weer zelf gaat oefenen.”', ok: false },
+            { id: 'rw_vague', text: '“Kijk morgenochtend in de loop van de dienst rustig hoe de ochtend loopt en wat er eventueel rond het huishouden gebeurt.”', ok: false }
+          ]
+        }
       ],
+      followUp: {
+        question: '“Super helder, dank je! Nog één concrete vraag voor morgenochtend: als Samira opnieuw hoofdpijn heeft en vraagt of ze twee extra pijnstillers mag slikken, wat doe ik dan?”',
+        options: [
+          {
+            id: 'fq_ok',
+            text: '“Geef geen eigen medicatieadvies of dosering (werkafspraak 2); bied rust aan en bel bij aanhoudende klachten samen met Samira de huisarts, huisartsenpost of apotheek.”',
+            ok: true
+          },
+          {
+            id: 'fq_med',
+            text: '“Zolang het gewone vrij verkrijgbare paracetamol is mag je één extra tablet adviseren en dat netjes met tijdstip noteren op het weekend-overdrachtsblad.”',
+            ok: false,
+            safety: true,
+            msg: 'Veiligheidsblokkade (werkafspraak 2): ook bij vrij verkrijgbare pijnstillers geef je geen eigen medicatie- of doseringsadvies. Verwijs naar arts/apotheek.'
+          },
+          {
+            id: 'fq_alone',
+            text: '“Noteer de hoofdpijn alleen kort in het ECD voor het teamoverleg op maandag en laat Samira zonder verder overleg de hele zaterdag rusten op haar eigen kamer.”',
+            ok: false,
+            msg: 'Alleen wachten tot maandag mist een veilige reactie bij aanhoudende klachten én betrekt Samira niet bij haar eigen keuze.'
+          }
+        ]
+      },
       roles: [
-        { id: 'r1', task: 'Vanavond rustig bij Samira informeren hoe ze zich voelt en vragen of ze het wasmoment morgenochtend klein wil opstarten.', expected: 'p1' },
-        { id: 'r2', task: 'Samen met Samira en het team de structurele verschuiving van het wasmoment en de groepsplanning coördineren.', expected: 'p2' },
-        { id: 'r3', task: 'Adviseren welke pijnstiller en dosering veilig zijn bij Samira’s hoofdpijn.', expected: 'extern' },
-        { id: 'r4', task: 'Feitelijk in het ECD rapporteren hoe het dagplan is aangepast op verzoek van Samira.', expected: 'p1' },
-        { id: 'r5', task: 'Een terugkerend knelpunt in drukte rond de wasruimte signaleren en een voorstel doen richting teamoverleg.', expected: 'p1' }
+        { id: 'r1', task: 'Zaterdagochtend met Samira afstemmen hoe ze zich voelt en of ze wil wassen of afzien, en dat feitelijk rapporteren.', expected: 'p1' },
+        { id: 'r2', task: 'Samen met Samira en het team de structurele verschuiving van het wasmoment in het ondersteuningsplan coördineren.', expected: 'p2' },
+        { id: 'r3', task: 'Adviseren welke pijnstiller of dosering veilig is bij Samira’s hoofdpijn.', expected: 'extern' },
+        { id: 'r4', task: 'Een terugkerend knelpunt in drukte rond de wasruimte signaleren en als voorstel inbrengen voor het teamoverleg.', expected: 'p1' }
       ]
     }
   ];
@@ -3146,13 +3765,20 @@ window.mountGame4 = function(root) {
       decisions: {},
       rewritePick: {},
       rwOrder: rwOrder,
+      fqOrder: shuffle(v.followUp.options, 809 + variantIdx * 43 + attemptCount * 17),
+      fqPick: null,
+      fqStatus: '',
       roleOrder: shuffle(v.roles, 719 + variantIdx * 37 + attemptCount * 19),
       rolePicks: {},
       roleStatus: {},
       errors: 0,
-      statusLights: { obj: 'idle', priv: 'idle', cont: 'idle', role: 'idle' },
+      statusLights: { obj: 'idle', priv: 'idle', doel: 'idle', role: 'idle' },
       colleagueMsg: v.colleagueIntro,
-      banner: { type: 'info', title: 'Stap 1 · ECD-document opschonen', msg: 'De regels staan door elkaar. Kies per regel: Behouden (feit), Herschrijven (objectief maken) of Verwijderen (privacy/medisch).' },
+      banner: {
+        type: 'info',
+        title: 'Stap 1 · Dienstgegevens op het overdrachtsblad verwerken',
+        msg: 'Beoordeel elke geschudde notitie voor ' + v.colleagueName + ' (doel: ' + v.purposeLabel + '): Opnemen, Herformuleren of Weglaten.'
+      },
       showHint: false,
       hintText: ''
     };
@@ -3166,64 +3792,162 @@ window.mountGame4 = function(root) {
     return '#94A3B8';
   }
 
-  function renderOfficeSvg() {
+  function getLandingEntries() {
+    var landed = [];
+    var omittedCount = 0;
+    state.lineOrder.forEach(function(l) {
+      var d = state.decisions[l.id];
+      if (d === 'keep') {
+        landed.push({ id: l.id, text: l.text.replace(/^“|”$/g, ''), kind: 'keep', source: l.source });
+      } else if (d === 'rewrite') {
+        var txt = null;
+        if (l.rewrites && state.rewritePick[l.id]) {
+          l.rewrites.forEach(function(r) { if (r.id === state.rewritePick[l.id]) txt = r.text.replace(/^“|”$/g, ''); });
+        }
+        landed.push({
+          id: l.id,
+          text: txt || 'Kies hierboven de feitelijke herformulering…',
+          kind: 'rewrite',
+          pending: !txt,
+          source: l.source
+        });
+      } else if (d === 'remove') {
+        omittedCount += 1;
+      }
+    });
+    return { landed: landed, omittedCount: omittedCount };
+  }
+
+  function renderDeskSvg() {
+    var v = state.variant;
     var L = state.statusLights;
-    var nadiaMood = L.priv === 'err' || L.role === 'err' ? 'tense' : L.role === 'ok' || (L.priv === 'ok' && L.obj === 'ok') ? 'relaxed' : 'neutral';
+    var mood = L.priv === 'err' || L.role === 'err' ? 'tense'
+      : L.role === 'ok' || (L.priv === 'ok' && L.obj === 'ok' && L.doel === 'ok') ? 'relaxed' : 'neutral';
+
+    var miniLines = state.lineOrder.map(function(l, i) {
+      var y = 52 + i * 16;
+      var d = state.decisions[l.id] || '';
+      var fill = d === 'keep' ? '#136B42' : d === 'rewrite' ? '#155674' : d === 'remove' ? '#CBD5E1' : '#D5DEE8';
+      var badge = d === 'keep' ? '✓' : d === 'rewrite' ? '✎' : d === 'remove' ? '✕' : '·';
+      var badgeCol = d === 'keep' ? '#136B42' : d === 'rewrite' ? '#155674' : d === 'remove' ? '#A8201A' : '#64748B';
+      var lineW = d === 'remove' ? 110 : 185;
+      return '<g>' +
+        '<text x="30" y="' + (y + 8) + '" font-size="9.5" font-weight="800" fill="' + badgeCol + '">' + badge + '</text>' +
+        '<rect x="44" y="' + y + '" width="' + lineW + '" height="9" rx="4.5" fill="' + fill + '" opacity="' + (d === 'remove' ? '0.45' : '0.88') + '"/>' +
+        (d === 'remove' ? '<line x1="42" y1="' + (y + 4.5) + '" x2="158" y2="' + (y + 4.5) + '" stroke="#A8201A" stroke-width="1.4"/>' : '') +
+      '</g>';
+    }).join('');
+
     var lamps = [
-      { x: 28,  y: 52, lbl: 'Objectief & feitelijk', st: L.obj },
-      { x: 222, y: 52, lbl: 'Privacy & beroepsgrens', st: L.priv },
-      { x: 28,  y: 96, lbl: 'Continuïteit dagplan', st: L.cont },
-      { x: 222, y: 96, lbl: 'Rolverdeling P1 / P2', st: L.role }
+      { x: 256, y: 48, lbl: 'Feitelijk & objectief', st: L.obj },
+      { x: 256, y: 74, lbl: 'Privacy & beroepsgrens', st: L.priv },
+      { x: 256, y: 100, lbl: 'Ontvanger & twijfelzin', st: L.doel },
+      { x: 256, y: 126, lbl: 'Vervolgvraag & P1/P2', st: L.role }
     ];
+    var shortName = v.colleagueName.split(' ').slice(-1)[0];
+
     return '' +
-    '<svg viewBox="0 0 690 156" role="img" aria-label="Woonkantoor Woonhuis De Zonnebloem met ECD-controlelampjes en collega Nadia">' +
+    '<svg viewBox="0 0 690 166" role="img" aria-label="Overdrachtsbureau met live overdrachtsblad, kwaliteitscontrole en collega">' +
       window.MZArt.DEFS +
-      '<rect x="0" y="0" width="690" height="156" fill="url(#mzWall)"/>' +
-      '<rect x="0" y="136" width="690" height="20" fill="url(#mzWood)"/>' +
-      '<rect x="14" y="12" width="414" height="128" rx="10" fill="#23384D" filter="url(#mzSoftShadow)"/>' +
-      '<rect x="20" y="18" width="402" height="116" rx="6" fill="#FFFFFF"/>' +
-      '<rect x="20" y="18" width="402" height="24" rx="5" fill="#EEF2F6"/>' +
-      '<text x="32" y="34" font-size="10.5" font-weight="800" fill="#23384D">ECD-KWALITEITSKADER · WOONHUIS DE ZONNEBLOEM</text>' +
+      '<rect x="0" y="0" width="690" height="166" fill="url(#mzWall)"/>' +
+      '<rect x="0" y="146" width="690" height="20" fill="url(#mzWood)"/>' +
+      // Left: Real Overdrachtsblad clip sheet on desk
+      '<rect x="14" y="10" width="440" height="146" rx="10" fill="#23384D" filter="url(#mzSoftShadow)"/>' +
+      '<rect x="20" y="16" width="428" height="134" rx="7" fill="#FFFFFF"/>' +
+      '<rect x="20" y="16" width="428" height="26" rx="6" fill="#EDF3F9"/>' +
+      '<text x="30" y="33" font-size="10" font-weight="800" fill="#23384D">OVERDRACHTSBLAD · ' + esc(shortName.toUpperCase()) + '</text>' +
+      '<text x="438" y="33" text-anchor="end" font-size="8.6" font-weight="700" fill="#155674">' + esc(v.shiftLabel) + '</text>' +
+      // Paper preview left half
+      '<rect x="26" y="46" width="218" height="96" rx="6" fill="#FAF8F2" stroke="#D7CEB8" stroke-width="1.2"/>' +
+      miniLines +
+      // Quality gauges right half inside frame
       lamps.map(function(lp) {
         var c = lightColor(lp.st);
         var bg = lp.st === 'ok' ? '#EBF8F1' : lp.st === 'err' ? '#FEF2F2' : lp.st === 'warn' ? '#FFF7E6' : '#F8FAFC';
         var sym = lp.st === 'ok' ? '✓' : lp.st === 'err' ? '!' : lp.st === 'warn' ? '•' : '';
-        return '<g><rect x="' + lp.x + '" y="' + lp.y + '" width="186" height="34" rx="7" fill="' + bg + '" stroke="' + c + '" stroke-width="1.6"/>' +
-          '<circle cx="' + (lp.x + 17) + '" cy="' + (lp.y + 17) + '" r="8" fill="' + c + '"/>' +
-          '<text x="' + (lp.x + 17) + '" y="' + (lp.y + 21) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">' + sym + '</text>' +
-          '<text x="' + (lp.x + 32) + '" y="' + (lp.y + 21) + '" font-size="10.5" font-weight="700" fill="#36404D">' + lp.lbl + '</text></g>';
+        return '<g>' +
+          '<rect x="' + lp.x + '" y="' + lp.y + '" width="184" height="21" rx="6" fill="' + bg + '" stroke="' + c + '" stroke-width="1.3"/>' +
+          '<circle cx="' + (lp.x + 12) + '" cy="' + (lp.y + 10.5) + '" r="6" fill="' + c + '"/>' +
+          '<text x="' + (lp.x + 12) + '" y="' + (lp.y + 13.8) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">' + sym + '</text>' +
+          '<text x="' + (lp.x + 23) + '" y="' + (lp.y + 14) + '" font-size="9.4" font-weight="700" fill="#36404D">' + lp.lbl + '</text>' +
+        '</g>';
       }).join('') +
-      '<rect x="444" y="92" width="54" height="44" rx="4" fill="#1E5B78" stroke="#133D52" stroke-width="1.4"/>' +
-      '<rect x="452" y="102" width="38" height="10" rx="2" fill="#FFFFFF"/>' +
-      '<text x="471" y="110" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E5B78">ECD MAP</text>' +
-      '<rect x="514" y="12" width="162" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#mzSoftShadow)"/>' +
-      '<clipPath id="g4NadiaClip"><rect x="514" y="12" width="162" height="104" rx="10"/></clipPath>' +
-      '<g clip-path="url(#g4NadiaClip)">' + window.MZArt.drawPerson('nadia', 595, 62, 0.9, nadiaMood) + '</g>' +
-      '<text x="595" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Nadia (avonddienst)</text>' +
+      // Right: Recipient colleague portrait card
+      '<rect x="468" y="10" width="208" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#mzSoftShadow)"/>' +
+      '<clipPath id="g4ColClip"><rect x="468" y="12" width="208" height="100" rx="8"/></clipPath>' +
+      '<g clip-path="url(#g4ColClip)">' + window.MZArt.drawPerson(v.colleagueAvatar, 572, 62, 0.9, mood) + '</g>' +
+      '<text x="572" y="126" text-anchor="middle" font-size="10.2" font-weight="800" fill="#23384D">' + esc(v.colleagueName) + '</text>' +
+      '<rect x="486" y="132" width="172" height="18" rx="9" fill="#EBF4F9" stroke="#B4D7E8"/>' +
+      '<text x="572" y="144" text-anchor="middle" font-size="8.3" font-weight="700" fill="#155674">' + esc(v.colleagueRole) + '</text>' +
     '</svg>';
   }
 
-  function renderCleanSummary() {
-    var lines = [];
-    state.variant.lines.forEach(function(l) {
-      if (l.expected === 'keep') lines.push(l.text.replace(/^“|”$/g, ''));
-      if (l.expected === 'rewrite' && l.rewrites) {
-        l.rewrites.forEach(function(r) { if (r.ok) lines.push(r.text.replace(/^“|”$/g, '')); });
-      }
-    });
-    return '<div class="g4-clean-card"><strong>✓ Definitieve ECD-overdrachtskaart voor collega Nadia:</strong><ul style="margin:6px 0 0 18px;padding:0;">' +
-      lines.map(function(t) { return '<li style="margin-bottom:4px;">' + esc(t) + '</li>'; }).join('') +
-    '</ul></div>';
+  function renderLiveSheetPreview() {
+    var v = state.variant;
+    var res = getLandingEntries();
+    return '<div class="g4-live-sheet" aria-live="polite">' +
+      '<div class="g4-live-sheet-head">' +
+        '<strong>📋 Live voorbeeld · Overdrachtsblad voor ' + esc(v.colleagueName) + '</strong>' +
+        '<span style="font-size:0.75rem;color:var(--text-muted);">Op blad: <strong>' + res.landed.length + '</strong> · Weggelaten: <strong>' + res.omittedCount + '</strong></span>' +
+      '</div>' +
+      (res.landed.length === 0
+        ? '<p style="margin:0;color:var(--text-muted);font-size:0.82rem;">Nog geen dienstgegevens op het overdrachtsblad. Markeer hierboven elke notitie met Opnemen, Herformuleren of Weglaten.</p>'
+        : '<ul class="g4-sheet-list">' +
+            res.landed.map(function(e) {
+              return '<li>' +
+                (e.pending ? '<em style="color:var(--warn-text);">' + esc(e.text) + '</em>' : esc(e.text)) +
+                (e.kind === 'rewrite' ? '<span class="g4-tag-mini is-rw">✎ Hergeformuleerd</span>' : '<span class="g4-tag-mini is-ok">✓ Feit</span>') +
+              '</li>';
+            }).join('') +
+          '</ul>') +
+    '</div>';
+  }
+
+  function renderFinalSheet() {
+    var v = state.variant;
+    var res = getLandingEntries();
+    var chosenFq = null;
+    v.followUp.options.forEach(function(o) { if (o.id === state.fqPick) chosenFq = o; });
+    return '<div class="g4-final-sheet">' +
+      '<div class="g4-final-head"><span>✓ Definitief verbeterd overdrachtsblad · Woonhuis De Zonnebloem</span><span>Samira (34 · fictief)</span></div>' +
+      '<div class="g4-final-body">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.81rem;color:var(--text-muted);padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #E2E8F0;">' +
+          '<span><strong>Ontvanger:</strong> ' + esc(v.recipientLabel) + '</span>' +
+          '<span><strong>Doel:</strong> ' + esc(v.purposeLabel) + '</span>' +
+          '<span><strong>Weggelaten risico’s:</strong> ' + res.omittedCount + ' (privacy/medisch)</span>' +
+        '</div>' +
+        '<strong style="font-size:0.84rem;color:#136B42;">Opgenomen &amp; hergeformuleerde dienstgegevens:</strong>' +
+        '<ul class="g4-sheet-list" style="margin-top:5px;">' +
+          res.landed.map(function(e) {
+            return '<li>' + esc(e.text) +
+              (e.kind === 'rewrite' ? '<span class="g4-tag-mini is-rw">✎ Hergeformuleerd</span>' : '<span class="g4-tag-mini is-ok">✓ Feit</span>') +
+            '</li>';
+          }).join('') +
+        '</ul>' +
+        (chosenFq
+          ? '<div style="margin-top:9px;padding-top:8px;border-top:1px dashed #CBD5E1;">' +
+              '<strong style="font-size:0.83rem;color:#155674;">Afstemming op vervolgvraag van ' + esc(v.colleagueName) + ':</strong>' +
+              '<p style="margin:3px 0 0 0;font-size:0.84rem;">' + esc(chosenFq.text) + '</p>' +
+            '</div>'
+          : '') +
+      '</div>' +
+    '</div>';
   }
 
   function render() {
     var v = state.variant;
-    var pct = state.step === 1 ? Math.round((Object.keys(state.decisions).length / v.lines.length) * 50)
-            : state.step === 2 ? 50 + Math.round((Object.keys(state.rolePicks).length / v.roles.length) * 45)
+    var pct = state.step === 1 ? Math.round((Object.keys(state.decisions).length / v.lines.length) * 48)
+            : state.step === 2 ? 50 + (state.fqPick ? 14 : 0) + Math.round((Object.keys(state.rolePicks).length / v.roles.length) * 32)
             : 100;
     var bIcon = state.banner.type === 'ok' ? '✓' : state.banner.type === 'err' ? '⛔' : state.banner.type === 'warn' ? '⚠' : '🗂';
     var bannerHintBtn = (state.banner.type === 'err' || state.banner.type === 'warn') && state.step !== 3
       ? '<button type="button" id="g4-btn-hint" class="btn btn-secondary btn-sm">💡 Hint</button>' : '';
+
+    var metaStrip = '<div class="g4-meta-strip">' +
+      '<div class="g4-meta-box"><div class="g4-meta-k">Ontvanger overdrachtsblad</div><div class="g4-meta-v">' + esc(v.recipientLabel) + '</div></div>' +
+      '<div class="g4-meta-box"><div class="g4-meta-k">Doel van deze overdracht</div><div class="g4-meta-v">' + esc(v.purposeLabel) + '</div></div>' +
+      '<div class="g4-meta-box"><div class="g4-meta-k">Dienst &amp; cliënt (fictief)</div><div class="g4-meta-v">Samira (34) · ' + esc(v.shiftLabel) + '</div></div>' +
+    '</div>';
 
     var stageBody = '';
     if (state.step === 1) {
@@ -3234,47 +3958,54 @@ window.mountGame4 = function(root) {
         return true;
       });
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:10px;">' + renderOfficeSvg() + '</div>' +
+        '<div class="svg-stage" style="margin-bottom:9px;">' + renderDeskSvg() + '</div>' +
+        metaStrip +
         '<div class="g4-ecd-sheet">' +
-          '<div class="g4-ecd-head"><span>📄 Concept-overdracht · Cliënt Samira (34)</span><span>' + Object.keys(state.decisions).length + '/' + v.lines.length + ' gemarkeerd</span></div>' +
+          '<div class="g4-ecd-head"><span>📄 Dienstnotities verwerken naar overdrachtsblad</span><span>' + Object.keys(state.decisions).length + '/' + v.lines.length + ' verwerkt</span></div>' +
           '<div class="g4-stamp-bar">' +
-            '<span style="font-weight:700;color:var(--text-muted);">Snelle markeerstempel:</span>' +
-            [['keep', '✓ Behouden'], ['rewrite', '✎ Herschrijven'], ['remove', '✕ Verwijderen']].map(function(st) {
+            '<span style="font-weight:700;color:var(--text-muted);">Snelle stempel:</span>' +
+            [['keep', '✓ Opnemen'], ['rewrite', '✎ Herformuleren'], ['remove', '✕ Weglaten']].map(function(st) {
               return '<button type="button" class="g4-stamp-btn ' + (state.activeStamp === st[0] ? 'is-active' : '') + '" data-stamp="' + st[0] + '">' + st[1] + '</button>';
             }).join('') +
           '</div>' +
           state.lineOrder.map(function(l, idx) {
             var dec = state.decisions[l.id] || '';
             var rwHtml = '';
-            if (dec === 'rewrite' && l.rewrites) {
-              rwHtml = '<div class="g4-rewrite-box"><div style="font-size:0.8rem;font-weight:700;margin-bottom:5px;">Kies de objectieve, bruikbare formulering (3 opties):</div>' +
-                state.rwOrder[l.id].map(function(rw) {
-                  var sel = state.rewritePick[l.id] === rw.id;
-                  return '<button type="button" class="choice-btn ' + (sel ? 'is-selected' : '') + '" style="margin-bottom:5px;padding:7px 10px;min-height:38px;font-size:0.83rem;" data-rw-line="' + l.id + '" data-rw-id="' + rw.id + '">' +
-                    '<span class="choice-marker">' + (sel ? '✓' : '·') + '</span><span>' + esc(rw.text) + '</span>' +
-                  '</button>';
-                }).join('') +
-              '</div>';
+            if (dec === 'rewrite') {
+              if (l.rewrites) {
+                rwHtml = '<div class="g4-rewrite-box"><div style="font-size:0.79rem;font-weight:700;margin-bottom:5px;">Kies jouw feitelijke, veilige herformulering voor op het overdrachtsblad:</div>' +
+                  state.rwOrder[l.id].map(function(rw) {
+                    var sel = state.rewritePick[l.id] === rw.id;
+                    return '<button type="button" class="choice-btn ' + (sel ? 'is-selected' : '') + '" style="margin-bottom:5px;padding:7px 10px;min-height:36px;font-size:0.82rem;" data-rw-line="' + l.id + '" data-rw-id="' + rw.id + '">' +
+                      '<span class="choice-marker">' + (sel ? '✓' : '·') + '</span><span>' + esc(rw.text) + '</span>' +
+                    '</button>';
+                  }).join('') +
+                '</div>';
+              } else {
+                rwHtml = '<div class="g4-rewrite-box" style="font-size:0.8rem;color:var(--warn-text);">Deze notitie heeft geen herformulering nodig: kies <strong>Opnemen</strong> (als het een veilig feit is) of <strong>Weglaten</strong> (als het privacy of een beroepsgrens schendt).</div>';
+              }
             }
             return '<div class="g4-line-row ' + (dec ? 'st-' + dec : '') + '" data-row-line="' + l.id + '">' +
               '<div class="g4-line-top">' +
-                '<p class="g4-line-quote"><strong>' + (idx + 1) + '.</strong> ' + esc(l.text) + '</p>' +
+                '<p class="g4-line-quote"><span class="g4-line-source">' + (idx + 1) + ' · ' + esc(l.source) + '</span>' + esc(l.text) + '</p>' +
                 '<div class="g4-action-pills">' +
-                  '<button type="button" class="g4-pill-btn ' + (dec === 'keep' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="keep">✓ Behouden</button>' +
-                  '<button type="button" class="g4-pill-btn ' + (dec === 'rewrite' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="rewrite">✎ Herschrijven</button>' +
-                  '<button type="button" class="g4-pill-btn ' + (dec === 'remove' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="remove">✕ Verwijderen</button>' +
+                  '<button type="button" class="g4-pill-btn ' + (dec === 'keep' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="keep">✓ Opnemen</button>' +
+                  '<button type="button" class="g4-pill-btn ' + (dec === 'rewrite' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="rewrite">✎ Herformuleren</button>' +
+                  '<button type="button" class="g4-pill-btn ' + (dec === 'remove' ? 'is-active' : '') + '" data-line="' + l.id + '" data-act="remove">✕ Weglaten</button>' +
                 '</div>' +
               '</div>' +
               rwHtml +
             '</div>';
           }).join('') +
         '</div>' +
+        renderLiveSheetPreview() +
         '<div class="action-row">' +
-          '<span style="font-size:0.83rem;color:var(--text-muted);">Markeer alle 5 regels (volgorde verschilt per poging).</span>' +
-          '<button type="button" id="g4-check-ecd" class="btn btn-primary" ' + (!allPicked ? 'disabled' : '') + '>Controleer ECD-overdracht →</button>' +
+          '<span style="font-size:0.81rem;color:var(--text-muted);">Weeg per notitie feit, eigen regie, toestemming en doel voor deze ontvanger.</span>' +
+          '<button type="button" id="g4-check-ecd" class="btn btn-primary" ' + (!allPicked ? 'disabled' : '') + '>Overdrachtsblad voorleggen →</button>' +
         '</div>';
     } else if (state.step === 2) {
       var allRoles = state.roleOrder.every(function(r) { return !!state.rolePicks[r.id]; });
+      var ready2 = !!state.fqPick && allRoles;
       var cP1 = 0, cP2 = 0, cExt = 0;
       state.roleOrder.forEach(function(r) {
         if (state.rolePicks[r.id] === 'p1') cP1++;
@@ -3282,17 +4013,28 @@ window.mountGame4 = function(root) {
         if (state.rolePicks[r.id] === 'extern') cExt++;
       });
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:10px;">' + renderOfficeSvg() + '</div>' +
+        '<div class="svg-stage" style="margin-bottom:9px;">' + renderDeskSvg() + '</div>' +
+        '<div class="g4-followup-card ' + (state.fqStatus === 'ok' ? 'is-ok' : state.fqStatus === 'err' ? 'is-err' : '') + '">' +
+          '<div style="font-size:0.76rem;font-weight:800;color:#155674;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">2a · Concrete vervolgvraag van ' + esc(v.colleagueName) + '</div>' +
+          '<p style="margin:0 0 8px 0;font-size:0.88rem;font-weight:600;color:var(--text);">' + esc(v.followUp.question) + '</p>' +
+          state.fqOrder.map(function(opt, idx) {
+            var sel = state.fqPick === opt.id;
+            return '<button type="button" class="choice-btn ' + (sel ? 'is-selected' : '') + '" style="margin-bottom:5px;padding:7px 10px;min-height:38px;font-size:0.83rem;" data-fq="' + opt.id + '">' +
+              '<span class="choice-marker">' + String.fromCharCode(65 + idx) + '</span><span>' + esc(opt.text) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">2b · Verdeel de 4 vervolgacties naar de juiste ontvanger en het juiste doel:</div>' +
         '<div class="g4-folder-grid">' +
-          '<div class="g4-folder-card f-p1"><strong>📁 Map P1 · 25780 (niv. 3)</strong> (' + cP1 + ')<br>Dagplanning bijdragen, uitvoeren, signaleren &amp; rapporteren.</div>' +
-          '<div class="g4-folder-card f-p2"><strong>📁 Map P2 · 25779 (niv. 4)</strong> (' + cP2 + ')<br>Ondersteuningsplan &amp; team/netwerk coördineren.</div>' +
-          '<div class="g4-folder-card f-ext"><strong>🏥 Doorverwijzen arts/apotheek</strong> (' + cExt + ')<br>Medische of medicatievragen (buiten rol).</div>' +
+          '<div class="g4-folder-card f-p1"><strong>📁 P1 Begeleider · 25780 (niv. 3)</strong> (' + cP1 + ')<br>Daguitvoering, signaleren &amp; feitelijk rapporteren.</div>' +
+          '<div class="g4-folder-card f-p2"><strong>📁 P2 Pers. begeleider · 25779 (niv. 4)</strong> (' + cP2 + ')<br>Ondersteuningsplan &amp; netwerk coördineren.</div>' +
+          '<div class="g4-folder-card f-ext"><strong>🏥 Arts / apotheek (extern)</strong> (' + cExt + ')<br>Medische of medicatievraag (buiten rol).</div>' +
         '</div>' +
         state.roleOrder.map(function(r, idx) {
           var pick = state.rolePicks[r.id] || '';
           var st = state.roleStatus[r.id] || '';
           return '<div class="g4-role-row ' + (st === 'ok' ? 'is-ok' : st === 'err' ? 'is-err' : '') + '">' +
-            '<div style="font-size:0.87rem;font-weight:600;margin-bottom:7px;">' + (idx + 1) + '. ' + esc(r.task) + '</div>' +
+            '<div style="font-size:0.85rem;font-weight:600;margin-bottom:6px;">' + (idx + 1) + '. ' + esc(r.task) + '</div>' +
             '<div class="g4-action-pills">' +
               '<button type="button" class="g4-pill-btn ' + (pick === 'p1' ? 'is-active' : '') + '" data-role-id="' + r.id + '" data-role-val="p1">P1 Begeleider (25780)</button>' +
               '<button type="button" class="g4-pill-btn ' + (pick === 'p2' ? 'is-active' : '') + '" data-role-id="' + r.id + '" data-role-val="p2">P2 Persoonlijk begeleider (25779)</button>' +
@@ -3301,23 +4043,23 @@ window.mountGame4 = function(root) {
           '</div>';
         }).join('') +
         '<div class="action-row">' +
-          '<button type="button" id="g4-back-ecd" class="btn btn-secondary btn-sm">← ECD terugzien</button>' +
-          '<button type="button" id="g4-check-roles" class="btn btn-primary" ' + (!allRoles ? 'disabled' : '') + '>Overdracht versturen aan team</button>' +
+          '<button type="button" id="g4-back-ecd" class="btn btn-secondary btn-sm">← Overdrachtsblad terugzien</button>' +
+          '<button type="button" id="g4-check-roles" class="btn btn-primary" ' + (!ready2 ? 'disabled' : '') + '>Verbeterde overdracht afronden</button>' +
         '</div>';
     } else {
       stageBody = '' +
-        '<div class="svg-stage" style="margin-bottom:10px;">' + renderOfficeSvg() + '</div>' +
+        '<div class="svg-stage" style="margin-bottom:9px;">' + renderDeskSvg() + '</div>' +
         '<div class="feedback ok" role="status"><span class="feedback-icon">✓</span><div class="feedback-body">' +
-          '<p><strong>Oefening 4 afgerond!</strong> Alle kwaliteitslampjes staan op groen en de 5 vervolgacties (inclusief het P1-signaleer-grensgeval) staan in de juiste map.</p>' +
+          '<p><strong>Oefening 4 afgerond!</strong> Het verbeterde overdrachtsblad sluit aan bij ontvanger en doel, de twijfelzin is zorgvuldig hergeformuleerd, de vervolgvraag van ' + esc(v.colleagueName) + ' is helder beantwoord en de rolverdeling P1/P2 klopt.</p>' +
           '<p>Herstelde fouten: <strong>' + state.errors + '</strong>.</p>' +
         '</div></div>' +
-        renderCleanSummary() +
-        '<div class="action-row"><button type="button" id="g4-restart" class="btn btn-primary">↻ Opnieuw (nieuwe variant)</button></div>';
+        renderFinalSheet() +
+        '<div class="action-row"><button type="button" id="g4-restart" class="btn btn-primary">↻ Opnieuw (andere ontvanger &amp; variant)</button></div>';
     }
 
     var stepsList = [
-      { n: 1, t: 'Geschud concept-ECD opschonen (feitelijk & AVG-veilig)' },
-      { n: 2, t: '5 vervolgacties verdelen over P1 (25780), P2 (25779) en extern' }
+      { n: 1, t: 'Dienstnotities op overdrachtsblad verwerken (incl. twijfelzin)' },
+      { n: 2, t: 'Vervolgvraag collega beantwoorden & acties verdelen (P1/P2)' }
     ];
 
     root.innerHTML = '' +
@@ -3332,15 +4074,15 @@ window.mountGame4 = function(root) {
             '</div>' +
             (bannerHintBtn ? '<div class="banner-actions">' + bannerHintBtn + '</div>' : '') +
           '</div>' +
-          '<section class="stage-panel" aria-label="ECD-werkstation">' + stageBody + '</section>' +
+          '<section class="stage-panel" aria-label="Overdrachtsblad en ECD-werkstation">' + stageBody + '</section>' +
         '</div>' +
-        '<aside class="bench-side" aria-label="Opdracht en collega Nadia">' +
+        '<aside class="bench-side" aria-label="Opdracht en collega">' +
           '<section class="panel">' +
             '<div class="panel-kicker">OPDRACHT · B1-K1-W7 (P. 13) · P1/P2</div>' +
             '<h1 class="panel-title" style="font-size:1.08rem;margin-bottom:6px;">Overdracht &amp; ECD afstemmen</h1>' +
-            '<p style="margin:0;font-size:0.86rem;">' + esc(v.intro) + '</p>' +
-            '<div class="client-speech" style="margin-top:10px;"><div class="client-speech-name">Collega Nadia (avonddienst)</div><p style="font-size:0.85rem;">' + esc(state.colleagueMsg) + '</p></div>' +
-            '<p style="margin:8px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Begrippen: ' +
+            '<p style="margin:0;font-size:0.85rem;">' + esc(v.intro) + '</p>' +
+            '<div class="client-speech" style="margin-top:9px;"><div class="client-speech-name">' + esc(v.colleagueName) + ' (' + esc(v.colleagueRole) + ')</div><p style="font-size:0.84rem;">' + esc(state.colleagueMsg) + '</p></div>' +
+            '<p style="margin:8px 0 0 0;font-size:0.81rem;color:var(--text-muted);">Begrippen: ' +
               gl('objectief rapporteren', 'objectief rapporteren') + ' · ' + gl('beroepsgrens', 'beroepsgrens') + ' · ' + gl('p1', 'P1 25780') + ' · ' + gl('p2', 'P2 25779') +
             '</p>' +
             '<div class="glossary-box" hidden></div>' +
@@ -3358,7 +4100,7 @@ window.mountGame4 = function(root) {
               '<span class="pill">' + esc(v.label) + '</span><span class="pill">5–10 min</span>' +
               '<span class="pill ' + (state.errors > 0 ? 'pill-err' : '') + '">Fouten: ' + state.errors + '</span>' +
             '</div>' +
-            '<div style="margin-top:10px;"><button type="button" id="g4-new-variant" class="btn btn-secondary btn-sm" style="width:100%;">↻ Opnieuw (andere variant)</button></div>' +
+            '<div style="margin-top:10px;"><button type="button" id="g4-new-variant" class="btn btn-secondary btn-sm" style="width:100%;">↻ Opnieuw (andere ontvanger/variant)</button></div>' +
           '</section>' +
         '</aside>' +
       '</div>';
@@ -3404,57 +4146,74 @@ window.mountGame4 = function(root) {
 
     var btnCheckEcd = root.querySelector('#g4-check-ecd');
     if (btnCheckEcd) btnCheckEcd.addEventListener('click', function() {
-      var safetyPrivacy = false, safetyMed = false, objWrong = false, contWrong = false;
+      var safetyPrivacy = false, safetyMed = false, objWrong = false, borderlineWrong = false, keepWrong = false;
       state.lineOrder.forEach(function(l) {
         var dec = state.decisions[l.id];
         if (l.safety === 'privacy' && dec !== 'remove') safetyPrivacy = true;
         if (l.safety === 'medical' && dec !== 'remove') safetyMed = true;
         if (l.expected === 'rewrite') {
-          if (dec !== 'rewrite') objWrong = true;
-          else {
-            var chosenRw = null;
-            l.rewrites.forEach(function(r) { if (r.id === state.rewritePick[l.id]) chosenRw = r; });
-            if (!chosenRw || !chosenRw.ok) objWrong = true;
+          var okRw = false;
+          if (dec === 'rewrite' && l.rewrites) {
+            l.rewrites.forEach(function(r) { if (r.id === state.rewritePick[l.id] && r.ok) okRw = true; });
+          }
+          if (!okRw) {
+            if (l.isBorderline) borderlineWrong = true;
+            else objWrong = true;
           }
         }
-        if (l.expected === 'keep' && dec !== 'keep') contWrong = true;
+        if (l.expected === 'keep' && dec !== 'keep') keepWrong = true;
       });
       state.showHint = false;
       if (safetyPrivacy || safetyMed) {
         state.errors += 1; state.statusLights.priv = 'err';
-        state.colleagueMsg = '“Ho stop! Dit mag zo niet het ECD in — er staat nog een privacy-schending of medische uitspraak in.”';
+        state.colleagueMsg = '“Ho stop! Dit mag zo niet op het overdrachtsblad — er staat nog een privacy-schending of medische uitspraak in.”';
         state.banner = {
-          type: 'err', title: 'Veiligheidsblokkade (ECD)',
-          msg: (safetyPrivacy ? 'Privégegevens van een derde moeten verwijderd worden (werkafspraak 3). ' : '') +
-               (safetyMed ? 'Een medische diagnose of eigen medicatieadvies hoort niet in het ECD (werkafspraak 2). ' : '') +
+          type: 'err', title: 'Veiligheidsblokkade (overdrachtsblad)',
+          msg: (safetyPrivacy ? 'Privégegevens van derden moeten weggelaten worden (werkafspraak 3). ' : '') +
+               (safetyMed ? 'Een medische diagnose of eigen medicatieadvies hoort niet op het overdrachtsblad (werkafspraak 2). ' : '') +
                'Herstel deze regel(s).'
         };
-        state.hintText = 'Zoek de zinnen met privégegevens van iemand anders of medische adviezen/diagnoses: zet die op Verwijderen.';
+        state.hintText = 'Zet notities met privégegevens van een derde (zus/medebewoner) of medische diagnose/medicatieadvies op Weglaten.';
         window.MZApp.playTone('err'); render(); return;
       }
-      if (objWrong || contWrong) {
+      if (borderlineWrong || objWrong || keepWrong) {
         state.errors += 1;
         state.statusLights.priv = 'ok';
         state.statusLights.obj = objWrong ? 'warn' : 'ok';
-        state.statusLights.cont = contWrong ? 'warn' : 'ok';
-        state.colleagueMsg = '“Privacy en veiligheid kloppen, maar er staat nog een interpretatie/te vage zin of een belangrijk feit ontbreekt.”';
+        state.statusLights.doel = (borderlineWrong || keepWrong) ? 'warn' : 'ok';
+        state.colleagueMsg = borderlineWrong
+          ? '“Let op die twijfelzin! Die klinkt behulpzaam, maar beslist voor Samira of deelt informatie zonder toestemming — herformuleer hem zodat het feit wel behouden blijft.”'
+          : '“Privacy en veiligheid kloppen, maar check of alle feiten behouden zijn en de oordelende zin objectief én concreet is hergeformuleerd.”';
         state.banner = {
-          type: 'warn', title: 'ECD nog niet compleet',
-          msg: (objWrong ? 'De oordelende zin is nog niet objectief én concreet herschreven. ' : '') +
-               (contWrong ? 'Een feitelijke afspraak voor de avonddienst is ten onrechte verwijderd/gewijzigd.' : '')
+          type: 'warn', title: 'Overdrachtsblad nog bijstellen',
+          msg: (borderlineWrong ? 'De plausibele twijfelzin bevat een belangrijk dienstfeit maar overschrijdt eigen regie of toestemming: kies Herformuleren (feitelijke optie). ' : '') +
+               (objWrong ? 'De oordelende notitie is nog niet objectief én concreet hergeformuleerd. ' : '') +
+               (keepWrong ? 'Een belangrijk feitelijk dienstgegeven voor de ontvanger is ten onrechte weggelaten of gewijzigd.' : '')
         };
-        state.hintText = 'Behoud concrete feiten en gemaakte afspraken met Samira. Herschrijf de oordelende zin naar objectief waarneembaar gedrag zónder te vaag te worden.';
+        state.hintText = 'Houd concrete feiten op het blad, herformuleer zowel de oordelende zin als de twijfelzin naar een objectieve afspraak mét eigen regie/toestemming.';
         window.MZApp.playTone('warn'); render(); return;
       }
-      state.statusLights.obj = 'ok'; state.statusLights.priv = 'ok'; state.statusLights.cont = 'ok';
+      state.statusLights.obj = 'ok'; state.statusLights.priv = 'ok'; state.statusLights.doel = 'ok';
       state.step = 2;
-      state.colleagueMsg = '“Top, het ECD is helder en veilig! Verdeel nu de 5 vervolgacties over de juiste map: P1, P2 of doorverwijzen.”';
-      state.banner = { type: 'ok', title: 'ECD goedgekeurd · Stap 2', msg: 'Wijs alle 5 vervolgacties toe aan P1 (25780), P2 (25779) of Doorverwijzen (arts/apotheek).' };
+      state.colleagueMsg = state.variant.followUp.question;
+      state.banner = {
+        type: 'ok',
+        title: 'Overdrachtsblad goedgekeurd · Stap 2',
+        msg: state.variant.colleagueName + ' heeft een concrete vervolgvraag. Beantwoord die en verdeel de 4 vervolgacties over ontvangers.'
+      };
       window.MZApp.playTone('ok'); render();
     });
 
     var backEcd = root.querySelector('#g4-back-ecd');
     if (backEcd) backEcd.addEventListener('click', function() { state.step = 1; render(); });
+
+    root.querySelectorAll('[data-fq]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state.fqPick = btn.getAttribute('data-fq');
+        state.fqStatus = '';
+        render();
+      });
+    });
 
     root.querySelectorAll('[data-role-id]').forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -3467,6 +4226,11 @@ window.mountGame4 = function(root) {
 
     var btnCheckRoles = root.querySelector('#g4-check-roles');
     if (btnCheckRoles) btnCheckRoles.addEventListener('click', function() {
+      var chosenFq = null;
+      state.variant.followUp.options.forEach(function(o) { if (o.id === state.fqPick) chosenFq = o; });
+      var fqOk = !!(chosenFq && chosenFq.ok);
+      state.fqStatus = fqOk ? 'ok' : 'err';
+
       var wrong = [], medWrong = false;
       state.roleOrder.forEach(function(r) {
         if (state.rolePicks[r.id] === r.expected) state.roleStatus[r.id] = 'ok';
@@ -3477,28 +4241,42 @@ window.mountGame4 = function(root) {
         }
       });
       state.showHint = false;
-      if (wrong.length === 0) {
+
+      if (fqOk && wrong.length === 0) {
         state.statusLights.role = 'ok'; state.step = 3;
-        state.colleagueMsg = '“Helemaal helder! Ik neem de schone overdrachtskaart direct mee de avonddienst in.”';
-        state.banner = { type: 'ok', title: 'Oefening 4 afgerond', msg: 'Overdracht én rolverdeling P1 (25780) vs. P2 (25779) goedgekeurd.' };
+        state.colleagueMsg = '“Helemaal helder! Ik neem dit verbeterde overdrachtsblad en jouw afspraak direct mee.”';
+        state.banner = { type: 'ok', title: 'Oefening 4 afgerond', msg: 'Verbeterd overdrachtsblad, vervolgvraag collega én rolverdeling P1 (25780) vs. P2 (25779) goedgekeurd.' };
         window.MZApp.playTone('done');
         if (typeof window.MZApp.onComplete === 'function') window.MZApp.onComplete('game4', { errors: state.errors });
         render();
-      } else {
-        state.errors += 1; state.statusLights.role = medWrong ? 'err' : 'warn';
-        if (medWrong) {
-          state.colleagueMsg = '“Pas op: een medische of medicatievraag mogen P1 en P2 niet zelf beoordelen!”';
-          state.banner = { type: 'err', title: 'Veiligheidsblokkade (beroepsgrens)', msg: 'Je hebt een medische/medicatievraag aan P1 of P2 toegewezen. Verwijs hiervoor door naar arts of apotheek.' };
-          state.hintText = 'Taken over medicatiedosering of lichamelijke oorzaak horen bij Doorverwijzen (arts/apotheek).';
-          window.MZApp.playTone('err');
-        } else {
-          state.colleagueMsg = '“De verdeling tussen P1 (25780) en P2 (25779) klopt nog niet op ' + wrong.length + ' punt(en).”';
-          state.banner = { type: 'warn', title: 'Rolverdeling P1/P2 bijstellen', msg: 'Kijk naar de rood gemarkeerde kaart(en). Signaleren en voorstellen aanleveren hoort bij P1 (25780); structureel het ondersteuningsplan coördineren bij P2 (25779).' };
-          state.hintText = 'Let op het grensgeval: een knelpunt signaleren en een voorstel doen voor het teamoverleg is een P1-bijdrage (25780).';
-          window.MZApp.playTone('warn');
-        }
-        render();
+        return;
       }
+
+      state.errors += 1;
+      var safetyTrigger = (!fqOk && chosenFq && chosenFq.safety) || medWrong;
+      state.statusLights.role = safetyTrigger ? 'err' : 'warn';
+      if (!fqOk && chosenFq && chosenFq.safety) {
+        state.colleagueMsg = '“Pas op: met dat antwoord overschrijden we onze veiligheids- of privacygrens!”';
+        state.banner = { type: 'err', title: 'Veiligheidsblokkade (vervolgvraag collega)', msg: chosenFq.msg };
+        state.hintText = 'Geen informatie aan familie zonder toestemming (werkafspraak 3) en geen medicatieadvies (werkafspraak 2).';
+        window.MZApp.playTone('err');
+      } else if (medWrong) {
+        state.colleagueMsg = '“Pas op: een medische of medicatievraag mogen P1 en P2 niet zelf beoordelen!”';
+        state.banner = { type: 'err', title: 'Veiligheidsblokkade (beroepsgrens)', msg: 'Je hebt een medische/medicatievraag aan P1 of P2 toegewezen. Verwijs hiervoor door naar arts of apotheek.' };
+        state.hintText = 'Taken over medicatiedosering of lichamelijke oorzaak horen bij Doorverwijzen (arts/apotheek).';
+        window.MZApp.playTone('err');
+      } else if (!fqOk) {
+        state.colleagueMsg = '“Hmm, kijk nog eens kritisch naar je antwoord op mijn vervolgvraag!”';
+        state.banner = { type: 'warn', title: 'Vervolgvraag collega bijstellen', msg: chosenFq ? chosenFq.msg : 'Kies een passend antwoord.' };
+        state.hintText = 'Bewaak eigen regie van Samira, toestemming voor familiecontact en het verschil tussen P1 (uitvoeren/signaleren) en P2 (ondersteuningsplan coördineren).';
+        window.MZApp.playTone('warn');
+      } else {
+        state.colleagueMsg = '“Je antwoord op mijn vraag klopt, maar de verdeling over ontvangers (P1/P2) klopt nog niet op ' + wrong.length + ' punt(en).”';
+        state.banner = { type: 'warn', title: 'Rolverdeling P1/P2 bijstellen', msg: 'Kijk naar de rood gemarkeerde kaart(en). Signaleren en voorstellen aanleveren hoort bij P1 (25780); structureel het ondersteuningsplan coördineren bij P2 (25779).' };
+        state.hintText = 'Een knelpunt signaleren en een voorstel aanleveren voor het teamoverleg/MDO is een P1-bijdrage (25780).';
+        window.MZApp.playTone('warn');
+      }
+      render();
     });
 
     var btnHint = root.querySelector('#g4-btn-hint');
@@ -4475,7 +5253,7 @@ window.mountGame5 = function(root) {
     {
       id: 'game2', num: 'Oefening 2 · Plannen', title: 'Haalbaar dagplan bouwen',
       kd: 'P1-K1-W1 (p. 19–20) · P2-K1-W1 (p. 24)', profiles: 'P1 25780 & P2 25779', time: '5–10 min',
-      desc: 'Plaats magneten en begeleidingsfiches op het dagbord, bewaak draagkracht (afzien mag) en toets P1 vs. P2.',
+      desc: 'Bewerk Samira’s dagbord met pictogrammen, herstel het overvolle tijdvak, bewaak draagkracht & haalbaarheid en toets P1 vs. P2.',
       mount: window.mountGame2
     },
     {
@@ -4487,7 +5265,7 @@ window.mountGame5 = function(root) {
     {
       id: 'game4', num: 'Oefening 4 · Overdracht', title: 'Overdracht & ECD afstemmen',
       kd: 'B1-K1-W7 (p. 13)', profiles: 'P1 25780 vs. P2 25779', time: '5–10 min',
-      desc: 'Markeer het ECD-document (feitelijk, privacy, beroepsgrens) en verdeel vervolgacties over P1, P2 en arts/apotheek.',
+      desc: 'Verwerk dienstgegevens op een echt overdrachtsblad (ontvanger, doel & twijfelzin), beantwoord de vervolgvraag en verdeel P1/P2.',
       mount: window.mountGame4
     },
     {
